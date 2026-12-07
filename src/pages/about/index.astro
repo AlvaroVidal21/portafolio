@@ -7,10 +7,9 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import Capability from '../../components/Capability.astro';
 
 const technologyGroups = [
-  { title: 'Análisis y reporting', technologies: ['excel', 'powerbi', 'sql'] },
-  { title: 'Automatización y datos', technologies: ['python', 'pandas', 'postgres'] },
-  { title: 'Sistemas de gestión', technologies: ['SIAF', 'SIGAM'] },
-  { title: 'En desarrollo', technologies: ['flask', 'fastapi', 'APIs', 'linux', 'git'] },
+  { title: 'Datos y BI (MIS)', technologies: ['excel', 'powerbi', 'sql'] },
+  { title: 'Automatización e IA', technologies: ['python', 'pandas', 'postgres'] },
+  { title: 'Control y sistemas', technologies: ['SIAF', 'SIGAM', 'git', 'linux', 'APIs'] },
 ];
 
 type ExperienceEntry = {
@@ -28,32 +27,137 @@ type ExperienceEntry = {
   parks?: string[];
 };
 
-const experience: ExperienceEntry[] = [
+const impactMetrics = [
+  {
+    code: 'EVIDENCIA #01',
+    tag: 'Control presupuestal',
+    value: '> S/ 3 millones',
+    label: 'Certificaciones sin compromiso detectadas mediante cruce de bases y tablero en Power BI (Red de Salud de Huarochirí).',
+  },
+  {
+    code: 'EVIDENCIA #02',
+    tag: 'Conciliación SIGAM/SIAF',
+    value: 'S/ 80,000',
+    label: 'Saldos certificados liberados y restituidos mediante revisión documental y trazabilidad (EMAPE S.A.).',
+  },
+  {
+    code: 'EVIDENCIA #03',
+    tag: 'Calidad y cumplimiento',
+    value: '15–25 asesores',
+    label: 'Auditoría diaria de llamadas de cobranza con scorecard ampliado, compliance rate y QA score (Grupo V&V).',
+  },
+  {
+    code: 'EVIDENCIA #04',
+    tag: 'Software e IA aplicada',
+    value: '~1 h → ~2 min',
+    label: 'Recodificación automatizada de ocupaciones (181 empresas) con Python, embeddings e IA local/API (Bitácora EDO 2026).',
+  },
+];
+
+const careerHorizon = [
+  {
+    step: '01 · HOY',
+    title: 'Operaciones, Control, Cobranzas y Entrada a Riesgos / Fraude',
+    summary: 'Busco aportar de inmediato en operaciones financieras, back office, cobranzas o puestos entry de riesgos, cumplimiento y monitoreo, sumando orden documental y manejo de datos.',
+    active: true,
+  },
+  {
+    step: '02 · MEDIANO PLAZO',
+    title: 'Prevención de Fraude, Riesgos & MIS con Datos',
+    summary: 'Consolidar base normativa y operativa en banca o fintechs, aplicando SQL, Power BI y Python para detectar inconsistencias, monitorear indicadores y automatizar controles.',
+    active: false,
+  },
+  {
+    step: '03 · LARGO PLAZO',
+    title: 'Ciberseguridad Defensiva & CTI',
+    summary: 'Seguir especializándome hacia ciberseguridad defensiva y Cyber Threat Intelligence (CTI), conectando investigación, análisis de procesos y tecnología.',
+    active: false,
+  },
+];
+
+const featuredExperience: ExperienceEntry[] = [
   {
     role: 'Analista de Información · EDO 2026',
     organization: 'Ministerio de Trabajo y Promoción del Empleo (MTPE) · DISEL',
-    period: 'Oct. 2026 – Actualidad',
+    period: 'Oct. 2026 – Dic. 2026',
     details: [
-      'Monitoreo y doy asistencia técnica a la totalidad de mi carga asignada, 181 empresas, para que registren la Encuesta de Demanda Ocupacional (EDO 2026) en el aplicativo del Ministerio.',
-      'Absuelvo consultas sobre el ingreso y registro de la encuesta, y sigo el procesamiento de consistencia y corrección de la información en el aplicativo.',
-      'Controlo la calidad de lo registrado (integridad y consistencia) y hago seguimiento a las empresas que todavía no registran información.',
-      'Reviso las ocupaciones que las empresas declaran en texto libre contra el CNO 2015 y el CIIU revisión 4, y elaboro el reporte de toma y procesamiento de encuestas.',
+      'Controlé la integridad, consistencia y trazabilidad de 181 empresas encuestadas en la Encuesta de Demanda Ocupacional (EDO 2026).',
+      'Gestioné validaciones y correcciones directas con empresas, elaborando reportes diarios de avance y procesamiento.',
     ],
     achievement: {
-      label: 'Software desarrollado',
-      amount: 'Bitácora EDO 2026',
-      detail: 'Herramienta propia que ordena la trazabilidad de la gestión con cada empresa y sustenta la recodificación de las ocupaciones declaradas en texto libre, con embeddings, búsqueda vectorial y modelos de IA locales y por API sobre el CNO 2015 y el CIIU revisión 4.',
+      label: 'Software e IA aplicada',
+      amount: '~1 h → ~2 min',
+      detail: 'Construí Bitácora EDO 2026 en Python con embeddings, búsqueda vectorial e IA local/API para recodificar ocupaciones sobre CNO 2015 y CIIU rev. 4.',
       href: '/proyecto/05_bitacora_edo2026',
       linkLabel: 'Ver el proyecto',
     },
   },
   {
+    role: 'Analista de Información',
+    organization: 'Inversiones e Innovaciones Cristhi E.I.R.L.',
+    period: 'Ene. 2026 – May. 2026',
+    details: [
+      'Validé de 20 a 50 solicitudes diarias de órdenes de compra y servicio junto con su sustento documental.',
+      'Automaticé reportes de pagos y saldos con datos del SIAF, detectando diferencias frente a lo girado.',
+    ],
+  },
+  {
+    role: 'Analista de Presupuesto Administrativo',
+    organization: 'Red de Salud de Huarochirí · Planeamiento y Presupuesto',
+    period: 'Sep. 2025 – Oct. 2025',
+    details: [
+      'Analicé la ejecución presupuestal por clasificadores de gasto y preparé tableros de control en Power BI, Excel y Python.',
+    ],
+    achievement: {
+      label: 'Inconsistencias detectadas',
+      amount: 'Más de S/ 3 millones',
+      detail: 'En certificaciones presupuestarias sin compromiso identificadas mediante cruce de bases y coordinadas para su regularización.',
+    },
+  },
+  {
+    role: 'Analista Logístico Administrativo',
+    organization: 'EMAPE S.A. · Gerencia de Logística',
+    period: 'Ene. 2025 – Ago. 2025',
+    details: [
+      'Concilié órdenes de servicio, pagos pendientes y expedientes de sustento para asegurar la trazabilidad financiera.',
+    ],
+    achievement: {
+      label: 'Saldos liberados',
+      amount: 'S/ 80,000',
+      detail: 'Montos certificados sin compromiso identificados mediante revisión de SIGAM/SIAF que restituyeron disponibilidad presupuestal.',
+    },
+  },
+  {
+    role: 'Analista de Calidad',
+    organization: 'Grupo V&V Soluciones S.A.C.',
+    period: 'Ene. 2021 – Dic. 2021',
+    details: [
+      'Audité diariamente llamadas de cobranza de 15 a 25 operadores usando scorecard de plantilla ampliado con ítems propios.',
+      'Monitoreé KPIs de compliance rate, QA score, compromiso de pago, adherencia y calibración, dando retroalimentación directa al equipo.',
+    ],
+    achievement: {
+      label: 'Control operativo diario',
+      amount: '15–25 operadores',
+      detail: 'Monitoreo diario con scorecard propio, seguimiento de compliance rate, QA score y retroalimentación directa a asesores.',
+    },
+  },
+  {
+    role: 'Asesor de Cobranzas',
+    organization: 'Grupo V&V Soluciones S.A.C.',
+    period: 'Jul. 2019 – Oct. 2020',
+    details: [
+      'Gestioné cartera en mora preventiva y temprana con apoyo a cartera judicial, negociando alternativas de pago y registrando compromisos en sistema.',
+    ],
+  },
+];
+
+const complementaryExperience: ExperienceEntry[] = [
+  {
     role: 'Auxiliar Logístico',
     organization: 'Oficina Nacional de Procesos Electorales (ONPE)',
     period: 'Ago. 2026 – Sep. 2026',
     details: [
-      'Di seguimiento a requerimientos, órdenes y documentación logística.',
-      'Llevé el control de inventario, movimientos, faltantes y entregas de materiales.',
+      'Control de inventario, movimientos, faltantes y entregas de materiales bajo plazos críticos.',
     ],
     achievement: {
       label: 'Ahorro logrado',
@@ -62,64 +166,23 @@ const experience: ExperienceEntry[] = [
     },
   },
   {
-    role: 'Analista de Información',
-    organization: 'Inversiones e Innovaciones Cristhi E.I.R.L.',
-    period: 'Ene. 2026 – May. 2026',
-    details: [
-      'Mi participación se centró en el análisis de datos de procesos de compra pública vinculados a Perú Compras.',
-      'Consolidé y validé órdenes de compra, órdenes de servicio y documentos de sustento.',
-      'Automaticé reportes para el seguimiento de pagos y saldos con información del SIAF.',
-    ],
-  },
-  {
     role: 'Operador de Centro de Cómputo',
     organization: 'ONPE · ODPE Huarochirí · Elecciones Generales 2026',
     period: 'Mar. 2026',
-    details: ['Procesé información y brindé soporte operativo durante el proceso electoral.'],
+    details: ['Procesamiento de información y soporte operativo bajo protocolos y tiempos críticos.'],
   },
   {
-    role: 'Analista de Presupuesto Administrativo',
-    organization: 'Red de Salud de Huarochirí · Planeamiento y Presupuesto',
-    period: 'Sep. 2025 – Oct. 2025',
-    details: [
-      'Di seguimiento presupuestal e identifiqué saldos pendientes.',
-      'Preparé reportes con Excel, Power BI y Python para facilitar el control de la información.',
-    ],
-    achievement: {
-      label: 'Montos identificados',
-      amount: 'Más de S/ 3 millones',
-      detail: 'En certificaciones presupuestarias sin compromiso, mediante análisis de ejecución presupuestal y coordinación con Logística para su regularización.',
-    },
-  },
-  {
-    role: 'Analista Logístico Administrativo',
-    organization: 'EMAPE S.A. · Gerencia de Logística',
-    period: 'Ene. 2025 – Ago. 2025',
-    details: [
-      'Di seguimiento a órdenes de servicio y pagos pendientes, revisando documentos y saldos.',
-      'Preparé reportes para mejorar la trazabilidad de la información logística.',
-    ],
-    achievement: {
-      label: 'Saldos liberados',
-      amount: 'S/ 80,000',
-      detail: 'Montos certificados sin compromiso identificados mediante revisión de SIGAM/SIAF, que permitieron restituir disponibilidad presupuestal.',
-    },
-  },
-  {
-    role: 'Analista de Datos Junior',
-    organization: 'Back Office · Servicios Legales Vidal & Vidal E.I.R.L.',
+    role: 'Analista de Datos Junior · Back Office',
+    organization: 'Servicios Legales Vidal & Vidal E.I.R.L.',
     period: 'Oct. 2024 – Dic. 2024',
-    details: [
-      'Procesé y validé datos; elaboré reportes en Excel y Power BI y apoyé la gestión documental.',
-    ],
+    details: ['Procesamiento y validación de datos, reportes en Excel y Power BI y gestión documental.'],
   },
   {
     role: 'Analista de Concesiones y Contratos',
     organization: 'SERPAR · Subgerencia de Concesiones y Eventos',
     period: 'Jul. 2024 – Sep. 2024',
     details: [
-      'Administré procesos de concesiones y eventos en parques metropolitanos y di seguimiento a contratos, cobros y obligaciones.',
-      'Analicé ingresos y tarifas y mantuve la trazabilidad de los cobros de concesionarios.',
+      'Procesé de 20 a 50 solicitudes diarias y 2 a 3 contratos semanales (S/ 30,000 a S/ 50,000), analizando ingresos, tarifas y cobros.',
     ],
     parks: [
       'Club Metropolitano Huáscar · Villa El Salvador',
@@ -135,29 +198,19 @@ const experience: ExperienceEntry[] = [
     role: 'Analista de Gestión Administrativa',
     organization: 'Grupo V&V Soluciones S.A.C.',
     period: 'May. 2023 – Jun. 2024',
-    details: [
-      'Organicé expedientes y di seguimiento a órdenes, proveedores y estados de pago.',
-    ],
+    details: ['Validación de contratos, órdenes de servicio, proveedores y estados de pago.'],
   },
   {
     role: 'Operador de Centro de Cómputo',
     organization: 'ONPE · ODPE Huarochirí · SER 2022 y ERM 2022',
     period: 'Sep. 2022 – Dic. 2022',
-    details: ['Operé el centro de cómputo y procesé información durante dos procesos electorales.'],
+    details: ['Operación de centro de cómputo y procesamiento de información en dos procesos electorales.'],
   },
   {
     role: 'Analista de Datos',
     organization: 'Servicios Legales Vidal & Vidal E.I.R.L.',
     period: 'Ene. 2022 – Jul. 2022',
-    details: ['Organicé y analicé datos para reportes y control de información administrativa.'],
-  },
-  {
-    role: 'Analista de Calidad · Asesor de Cobranzas',
-    organization: 'Grupo V&V Soluciones S.A.C.',
-    period: 'Jul. 2019 – Dic. 2021',
-    details: [
-      'Monitoreé llamadas e indicadores de desempeño; di seguimiento a compromisos de pago y registré gestiones.',
-    ],
+    details: ['Organización y análisis de datos para reportes y control de información administrativa.'],
   },
 ];
 
@@ -166,13 +219,13 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
 
 <Layout
   preloadImage={lcpImage.src}
-  seoTitle="Analista de Operaciones y Datos | Alva Vidal"
-  seoDescription="Analista de operaciones y datos con experiencia en análisis de información, gestión de procesos, trazabilidad, reporting y automatización. Formación universitaria y técnica, con credenciales de Cisco y UNI."
+  seoTitle="Operaciones, Control y Datos | Alva Vidal"
+  seoDescription="Bachiller en Ciencia Política (UNMSM) y estudiante de Desarrollo de Sistemas (IDAT). Experiencia en cobranzas, monitoreo de calidad, conciliación y análisis de datos operativos."
 >
   <div class="mx-auto max-w-6xl pb-12">
     <div class="flex flex-col items-start gap-5 md:flex-row">
       <aside class="about-sidebar min-w-0 md:sticky md:top-4 md:w-[29%] md:self-start lg:top-8">
-        <div class="about-profile-card relative flex flex-col border border-neutral-800 bg-white shadow-[5px_5px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none md:max-h-[calc(100dvh-6.5rem)]">
+        <div class="about-profile-card relative flex flex-col border-2 border-neutral-900 bg-white shadow-[5px_5px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none md:max-h-[calc(100dvh-6.5rem)]">
           <div class="about-profile-photo relative mx-auto w-full max-w-xs shrink-0 overflow-hidden border-b-2 border-neutral-900 dark:border-neutral-700 md:mx-0 md:max-w-none md:min-h-0 md:flex-1 md:flex md:flex-col">
             <div class="pointer-events-none absolute inset-1 z-10 border border-neutral-900/10 dark:border-white/10" />
             <div class="aspect-[3/4] w-full overflow-hidden bg-white dark:bg-neutral-900 md:aspect-auto md:min-h-0 md:flex-1">
@@ -182,7 +235,10 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
 
           <div class="shrink-0 border-b-2 border-neutral-900 px-4 py-3 text-center dark:border-neutral-700">
             <h2 class="text-xl font-extrabold tracking-tight text-blue-900 dark:text-[#D6A21E]">Alva Vidal</h2>
-            <p class="mt-1 text-xs font-semibold leading-relaxed tracking-wide text-neutral-600 dark:text-neutral-300">Analista de Operaciones y Datos</p>
+            <p class="mt-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
+              // LIMA, PE · DISPONIBLE
+            </p>
+            <p class="mt-1 text-xs font-semibold leading-relaxed tracking-wide text-neutral-600 dark:text-neutral-300">Operaciones, Control y Datos</p>
           </div>
 
           <div class="shrink-0 space-y-2 border-b-2 border-neutral-900 px-4 py-3 dark:border-neutral-700">
@@ -204,63 +260,183 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
 
           <address class="shrink-0 space-y-1 px-4 py-3 text-sm not-italic text-neutral-600 dark:text-neutral-400 md:text-xs lg:text-sm">
             <p>📍 Lima, Perú</p>
+            <p>✅ Disponibilidad inmediata</p>
             <p>📞 912 720 449</p>
             <p class="break-all">✉️ alvaro.vidal1403@gmail.com</p>
-            <p class="break-all">✉️ alvavidal.1403@proton.me</p>
+            <p class="break-all">
+              🔗 <a href="https://www.linkedin.com/in/a-vidal/" target="_blank" rel="noopener noreferrer" class="underline decoration-amber-500 underline-offset-2 hover:text-blue-900 dark:hover:text-[#D6A21E]">linkedin.com/in/a-vidal ↗</a>
+            </p>
           </address>
         </div>
       </aside>
 
       <main class="min-w-0 space-y-6 md:w-[71%]">
-        <header class="relative overflow-hidden border border-neutral-800 bg-white p-5 shadow-[5px_5px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none sm:p-7">
+        <!-- Hero tipo Expediente Técnico -->
+        <header class="dossier-hero relative overflow-hidden border-2 border-neutral-900 bg-white p-5 shadow-[6px_6px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none sm:p-7">
           <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
-          <p class="relative mb-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-900 dark:text-[#D6A21E]">Operaciones · Datos · Procesos · Automatización</p>
-          <h1 class="relative max-w-3xl text-3xl font-black leading-tight tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-4xl">Analista de Operaciones y Datos</h1>
-          <p class="relative mt-4 max-w-3xl text-base leading-relaxed text-neutral-700 dark:text-neutral-300">Analizo información y organizo procesos para dar seguimiento a operaciones, pagos, presupuestos y obligaciones. Convierto datos y documentación dispersos en registros claros que ayudan a identificar pendientes y mantener la trazabilidad.</p>
-          <p class="relative mt-4 max-w-3xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">En funciones de análisis y gestión administrativa he consolidado y validado información, preparado reportes y automatizado tareas de seguimiento para procesos logísticos, presupuestales y contractuales.</p>
-          <p class="relative mt-3 text-xs font-semibold text-neutral-500 dark:text-neutral-400">Business Operations &amp; Data Analyst</p>
+          <div class="relative mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-2.5 dark:border-neutral-700">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
+              EXPEDIENTE · ALVA-2026 // LIMA, PERÚ
+            </span>
+            <span class="inline-flex items-center gap-1.5 border-2 border-neutral-900 bg-amber-300 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-950 shadow-[2px_2px_0_#111827] dark:border-neutral-700 dark:bg-[#D6A21E] dark:shadow-none">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-700" aria-hidden="true"></span>
+              Disponible
+            </span>
+          </div>
+
+          <p class="relative mb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-900 dark:text-[#D6A21E]">
+            Operaciones · Control · Cobranzas · Datos
+          </p>
+          <h1 class="relative max-w-3xl text-2xl font-black leading-[1.12] tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-4xl">
+            Ordeno información operativa, valido procesos y automatizo reportes.
+          </h1>
+          <p class="relative mt-2 text-sm font-bold text-blue-900 dark:text-[#D6A21E]">
+            Analista de Operaciones, Control y Datos
+            <span class="font-normal text-neutral-500 dark:text-neutral-400"> · Business Operations &amp; Data</span>
+          </p>
+
+          <p class="relative mt-4 max-w-3xl text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+            Bachiller en Ciencia Política (UNMSM) y estudiante de Desarrollo de Sistemas (IDAT). Tengo experiencia práctica en cobranzas, monitoreo de calidad, conciliación documental y control de presupuesto y pagos.
+          </p>
+          <p class="relative mt-3 max-w-3xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            Uso Excel, SQL, Power BI y Python para ordenar registros dispersos, detectar pendientes y ahorrar tiempo en tareas repetitivas. Busco aportar en equipos de operaciones financieras, back office, cobranzas o puestos entry de riesgos y control, mientras sigo formándome hacia prevención de fraude y ciberseguridad defensiva.
+          </p>
         </header>
 
-        <section aria-labelledby="experience-heading">
-          <SectionHeading id="experience-heading">Trayectoria y aportes</SectionHeading>
-          <div class="relative space-y-5 border border-neutral-800 bg-white p-5 shadow-[5px_5px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none sm:p-6">
-            <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
-            {experience.map((job, index) => (
-              <article class="relative space-y-2">
-                {index > 0 && <hr class="mb-5 border-t border-neutral-200 dark:border-neutral-700" />}
-                <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
-                  <h3 class="text-base font-extrabold leading-tight text-blue-900 dark:text-[#D6A21E]">{job.role}</h3>
-                  <time class="shrink-0 text-xs font-semibold text-neutral-500 dark:text-neutral-400">{job.period}</time>
+        <!-- 4 Tarjetas de Evidencia / Logros -->
+        <section aria-labelledby="evidence-heading">
+          <SectionHeading id="evidence-heading">Evidencia verificable</SectionHeading>
+          <div class="grid gap-3.5 sm:grid-cols-2">
+            {impactMetrics.map((metric, idx) => (
+              <article
+                class="dossier-card relative border-2 border-neutral-900 bg-white p-4 shadow-[4px_4px_0_#111827] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none"
+                style={`animation-delay: ${idx * 60}ms`}
+              >
+                <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
+                <div class="relative mb-2 flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
+                    {metric.code}
+                  </span>
+                  <span class="-rotate-1 border border-neutral-900 bg-amber-300 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-amber-950 dark:border-neutral-700 dark:bg-[#D6A21E]">
+                    {metric.tag}
+                  </span>
                 </div>
-                <p class="text-sm text-neutral-500 dark:text-neutral-400">{job.organization}</p>
-                <ul class="space-y-1">
-                  {job.details.map((detail) => <li class="flex gap-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300"><span aria-hidden="true" class="text-amber-600 dark:text-[#D6A21E]">–</span><span>{detail}</span></li>)}
-                </ul>
-                {job.achievement && (
-                  <div class="mt-3 grid gap-2 border-l-4 border-amber-500 bg-amber-50/80 px-3 py-3 shadow-[3px_3px_0_#111827] dark:border-[#D6A21E] dark:bg-amber-950/20 dark:shadow-none sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center">
-                    <div>
-                      <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-amber-800 dark:text-[#D6A21E]">{job.achievement.label}</p>
-                      <p class="mt-0.5 text-lg font-black leading-tight text-neutral-950 dark:text-neutral-50">{job.achievement.amount}</p>
-                    </div>
-                    <div class="space-y-2">
-                      <p class="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{job.achievement.detail}</p>
-                      {job.achievement.href && (
-                        <a href={job.achievement.href} class="relative mt-3 inline-block -rotate-1 whitespace-nowrap border-2 border-neutral-900 bg-amber-300 py-1 pl-2.5 pr-9 text-[11px] font-extrabold uppercase tracking-wide text-amber-950 shadow-[3px_3px_0_#111827] transition-transform hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:border-neutral-700 dark:bg-[#D6A21E] dark:text-amber-950 dark:shadow-none dark:focus-visible:ring-[#D6A21E]">
-                          <span class="pointer-events-none absolute -right-2 -top-2.5 rotate-6 border-2 border-neutral-900 bg-white px-1 py-0.5 text-[8px] font-extrabold uppercase tracking-widest text-neutral-900 shadow-[2px_2px_0_#111827] dark:border-neutral-700 dark:bg-neutral-900 dark:text-[#D6A21E] dark:shadow-none">¡Clic!</span>
-                          {job.achievement.linkLabel ?? 'Ver proyecto'} <span aria-hidden="true">→</span>
-                        </a>
-                      )}
-                    </div>
+                <p class="relative text-2xl font-black tabular-nums leading-tight text-blue-900 dark:text-[#D6A21E]">
+                  {metric.value}
+                </p>
+                <p class="relative mt-1.5 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">
+                  {metric.label}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <!-- Trayectoria clave con riel de tinta + tarjetas de logro -->
+        <section aria-labelledby="experience-heading">
+          <SectionHeading id="experience-heading">Trayectoria clave y aportes</SectionHeading>
+          <div class="relative border-2 border-neutral-900 bg-white p-5 shadow-[5px_5px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none sm:p-6">
+            <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
+            <div class="relative space-y-6 border-l-2 border-neutral-900 pl-5 dark:border-neutral-700">
+              {featuredExperience.map((job, index) => (
+                <article class="relative space-y-2">
+                  <span
+                    aria-hidden="true"
+                    class="absolute -left-[1.68rem] top-1 flex h-4 w-4 items-center justify-center border-2 border-neutral-900 bg-amber-300 font-mono text-[9px] font-black text-amber-950 dark:border-neutral-600 dark:bg-[#D6A21E]"
+                  >
+                    {index + 1}
+                  </span>
+                  <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
+                    <h3 class="text-base font-extrabold leading-tight text-blue-900 dark:text-[#D6A21E]">{job.role}</h3>
+                    <time class="shrink-0 font-mono text-xs font-semibold text-neutral-500 dark:text-neutral-400">{job.period}</time>
                   </div>
-                )}
-                {job.parks && (
-                  <div class="border-l-2 border-amber-500 pl-3 dark:border-[#D6A21E]">
-                    <h4 class="mb-1 text-xs font-extrabold uppercase tracking-wide text-neutral-700 dark:text-neutral-300">Parques bajo mi administración</h4>
-                    <ul class="columns-1 gap-x-4 sm:columns-2">
-                      {job.parks.map((park) => <li class="mb-1 break-inside-avoid text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{park}</li>)}
+                  <p class="text-sm font-medium text-neutral-500 dark:text-neutral-400">{job.organization}</p>
+                  <ul class="space-y-1">
+                    {job.details.map((detail) => <li class="flex gap-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300"><span aria-hidden="true" class="text-amber-600 dark:text-[#D6A21E]">–</span><span>{detail}</span></li>)}
+                  </ul>
+                  {job.achievement && (
+                    <div class="mt-3 grid gap-2 border-2 border-neutral-900 border-l-4 border-l-amber-500 bg-amber-50/90 px-3 py-3 shadow-[3px_3px_0_#111827] dark:border-neutral-700 dark:border-l-[#D6A21E] dark:bg-amber-950/20 dark:shadow-none sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center">
+                      <div>
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-amber-800 dark:text-[#D6A21E]">{job.achievement.label}</p>
+                        <p class="mt-0.5 text-lg font-black leading-tight text-neutral-950 dark:text-neutral-50">{job.achievement.amount}</p>
+                      </div>
+                      <div class="space-y-2">
+                        <p class="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{job.achievement.detail}</p>
+                        {job.achievement.href && (
+                          <a href={job.achievement.href} class="relative mt-3 inline-block -rotate-1 whitespace-nowrap border-2 border-neutral-900 bg-amber-300 py-1 pl-2.5 pr-9 text-[11px] font-extrabold uppercase tracking-wide text-amber-950 shadow-[3px_3px_0_#111827] transition-transform hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:border-neutral-700 dark:bg-[#D6A21E] dark:text-amber-950 dark:shadow-none dark:focus-visible:ring-[#D6A21E]">
+                            <span class="pointer-events-none absolute -right-2 -top-2.5 rotate-6 border-2 border-neutral-900 bg-white px-1 py-0.5 text-[8px] font-extrabold uppercase tracking-widest text-neutral-900 shadow-[2px_2px_0_#111827] dark:border-neutral-700 dark:bg-neutral-900 dark:text-[#D6A21E] dark:shadow-none">¡Clic!</span>
+                            {job.achievement.linkLabel ?? 'Ver proyecto'} <span aria-hidden="true">→</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+
+            <details class="relative mt-6 border-t-2 border-neutral-900 pt-4 dark:border-neutral-700">
+              <summary class="cursor-pointer font-mono text-xs font-extrabold uppercase tracking-wider text-blue-900 hover:underline dark:text-[#D6A21E]">
+                + Ver experiencia complementaria ({complementaryExperience.length} roles adicionales)
+              </summary>
+              <div class="mt-4 space-y-4">
+                {complementaryExperience.map((job, index) => (
+                  <article class="space-y-1.5">
+                    {index > 0 && <hr class="mb-4 border-t border-neutral-200 dark:border-neutral-700" />}
+                    <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
+                      <h4 class="text-sm font-extrabold leading-tight text-blue-900 dark:text-[#D6A21E]">{job.role}</h4>
+                      <time class="shrink-0 font-mono text-xs font-semibold text-neutral-500 dark:text-neutral-400">{job.period}</time>
+                    </div>
+                    <p class="text-xs text-neutral-500 dark:text-neutral-400">{job.organization}</p>
+                    <ul class="space-y-1">
+                      {job.details.map((detail) => <li class="flex gap-2 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300"><span aria-hidden="true" class="text-amber-600 dark:text-[#D6A21E]">–</span><span>{detail}</span></li>)}
                     </ul>
-                  </div>
-                )}
+                    {job.achievement && (
+                      <p class="text-xs font-semibold text-amber-800 dark:text-[#D6A21E]">
+                        {job.achievement.label}: {job.achievement.amount} — {job.achievement.detail}
+                      </p>
+                    )}
+                    {job.parks && (
+                      <div class="border-l-2 border-amber-500 pl-3 dark:border-[#D6A21E]">
+                        <h5 class="mb-1 text-[11px] font-extrabold uppercase tracking-wide text-neutral-700 dark:text-neutral-300">Parques bajo mi administración</h5>
+                        <ul class="columns-1 gap-x-4 sm:columns-2">
+                          {job.parks.map((park) => <li class="mb-1 break-inside-avoid text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{park}</li>)}
+                        </ul>
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Horizonte profesional: Hoy -> Mediano -> Largo plazo -->
+        <section aria-labelledby="direction-heading">
+          <SectionHeading id="direction-heading">Horizonte profesional · De Operaciones y Control a Ciberseguridad</SectionHeading>
+          <div class="grid gap-3 md:grid-cols-3">
+            {careerHorizon.map((stage) => (
+              <article
+                class:list={[
+                  'relative border-2 p-4 transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5',
+                  stage.active
+                    ? 'border-neutral-900 bg-amber-50/70 shadow-[4px_4px_0_#111827] dark:border-[#D6A21E] dark:bg-amber-950/20 dark:shadow-none'
+                    : 'border-neutral-800 bg-white shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none',
+                ]}
+              >
+                <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
+                <span
+                  class:list={[
+                    'relative inline-block border px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider',
+                    stage.active
+                      ? 'border-neutral-900 bg-amber-300 text-amber-950 dark:border-neutral-700 dark:bg-[#D6A21E]'
+                      : 'border-neutral-300 bg-neutral-100 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300',
+                  ]}
+                >
+                  {stage.step}
+                </span>
+                <h3 class="relative mt-2.5 text-sm font-extrabold leading-snug text-blue-900 dark:text-[#D6A21E]">{stage.title}</h3>
+                <p class="relative mt-1.5 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">{stage.summary}</p>
               </article>
             ))}
           </div>
@@ -272,42 +448,43 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
             <article class="relative border border-neutral-800 bg-white p-4 shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none">
               <h3 class="font-extrabold text-blue-900 dark:text-[#D6A21E]">Bachiller en Ciencia Política</h3>
               <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Universidad Nacional Mayor de San Marcos · 2016–2021</p>
-              <p class="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Una perspectiva sobre instituciones, organizaciones, gobernanza y regulación.</p>
+              <p class="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Base sólida en marco normativo, instituciones, cumplimiento regulatorio y análisis de riesgo.</p>
             </article>
             <article class="relative border border-neutral-800 bg-white p-4 shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none">
               <h3 class="font-extrabold text-blue-900 dark:text-[#D6A21E]">Formación en Derecho Internacional</h3>
               <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Universidad Simón Bolívar · Colombia · 2021</p>
-              <p class="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Una base para comprender las relaciones entre instituciones, normas y actores en distintos contextos.</p>
+              <p class="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Comprensión de normas, estándares internacionales y trazabilidad entre actores e instituciones.</p>
             </article>
             <article class="relative border border-neutral-800 bg-white p-4 shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none">
               <h3 class="font-extrabold text-blue-900 dark:text-[#D6A21E]">Desarrollo de Sistemas Frontend y Backend</h3>
               <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">IDAT · En curso · 4.º ciclo</p>
-              <p class="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Formación tecnológica para construir herramientas que apoyen procesos y gestión de información.</p>
+              <p class="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Diferencial técnico para construir herramientas propias, consultas SQL y automatizaciones de control.</p>
             </article>
             <article class="relative border border-neutral-800 bg-white p-4 shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none sm:col-span-2">
-              <h3 class="font-extrabold text-blue-900 dark:text-[#D6A21E]">Credenciales tecnológicas verificables</h3>
+              <h3 class="font-extrabold text-blue-900 dark:text-[#D6A21E]">Credenciales verificables</h3>
               <ul class="mt-2 space-y-1 text-sm text-neutral-700 dark:text-neutral-300">
-                <li><a class="underline decoration-amber-500 underline-offset-2 hover:text-blue-900 dark:hover:text-[#D6A21E]" href="https://www.credly.com/badges/f54c977e-5502-4d52-a100-5e30247a8a07/linked_in_profile" target="_blank" rel="noopener noreferrer">Introducción a la Ciberseguridad · Cisco · 2024 ↗</a></li>
+                <li>Estados Financieros · 220 horas · 2025</li>
+                <li><a class="underline decoration-amber-500 underline-offset-2 hover:text-blue-900 dark:hover:text-[#D6A21E]" href="/certificaciones">Análisis de Datos con Excel · Universidad Nacional de Ingeniería · 120 h · 2024 →</a></li>
                 <li><a class="underline decoration-amber-500 underline-offset-2 hover:text-blue-900 dark:hover:text-[#D6A21E]" href="https://www.credly.com/badges/eec83e06-7d68-4c48-8acf-c57c15478ca7/linked_in_profile" target="_blank" rel="noopener noreferrer">Ethical Hacker Certification · Cisco · 2026 ↗</a></li>
-                <li><a class="underline decoration-amber-500 underline-offset-2 hover:text-blue-900 dark:hover:text-[#D6A21E]" href="/certificaciones">Análisis de Datos con Excel · Universidad Nacional de Ingeniería · 2024 →</a></li>
+                <li><a class="underline decoration-amber-500 underline-offset-2 hover:text-blue-900 dark:hover:text-[#D6A21E]" href="https://www.credly.com/badges/f54c977e-5502-4d52-a100-5e30247a8a07/linked_in_profile" target="_blank" rel="noopener noreferrer">Introducción a la Ciberseguridad · Cisco · 2024 ↗</a></li>
               </ul>
             </article>
           </div>
         </section>
 
         <section aria-labelledby="capabilities-heading">
-          <SectionHeading id="capabilities-heading">Capacidades transferibles</SectionHeading>
+          <SectionHeading id="capabilities-heading">Capacidades clave</SectionHeading>
           <div class="grid gap-3 sm:grid-cols-2">
-            <Capability title="Pensamiento analítico y resolución" items={['Reviso y valido datos, estados y documentos', 'Identifico pendientes, saldos e inconsistencias', 'Sintetizo hallazgos en reportes para orientar acciones']} />
-            <Capability title="Investigación y documentación" items={['Busco, contrasto y organizo información', 'Mantengo registros y documentación de procesos', 'Cuido la trazabilidad entre información, evidencia y seguimiento']} />
-            <Capability title="Comprensión de procesos y sistemas" items={['Entiendo flujos de trabajo y responsabilidades entre áreas', 'Relaciono registros operativos con controles y resultados', 'Aplico esta mirada a logística, presupuesto, contratos y pagos']} />
-            <Capability title="Aplicación tecnológica" items={['Reporting para el seguimiento de operaciones y presupuestos', 'Automatización de reportes y tareas repetitivas', 'Desarrollo de aplicaciones y gestión de datos en proyectos']} />
+            <Capability title="Prevención de Fraude y Control Interno" items={['Detección de inconsistencias, descuadres y alertas operativas', 'Conciliación de saldos y validación de evidencia documental', 'Base de ciberseguridad aplicada a accesos y canales digitales']} />
+            <Capability title="Riesgos, Cobranzas y Cumplimiento" items={['Gestión de cartera en mora preventiva, temprana y apoyo judicial', 'Auditoría diaria de calidad y cumplimiento (compliance rate, QA score)', 'Lectura normativa y trazabilidad orientada a estándares SBS/SPLAFT']} />
+            <Capability title="Analítica de Datos y Reportería (MIS)" items={['Consultas SQL (joins, agregaciones, detección de anomalías)', 'Tableros de control e indicadores (KPIs / KRIs) en Power BI', 'Excel avanzado (macros, Power Query, Power Automate)']} />
+            <Capability title="Automatización e IA para Eficiencia" items={['Scripts en Python (Pandas) para limpieza y conciliación masiva', 'Flujos con embeddings e IA para clasificar texto sin perder control', 'Desarrollo de herramientas internas con trazabilidad en SQLite/PostgreSQL']} />
           </div>
           <div class="relative mt-3 border border-neutral-800 bg-white p-5 shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none">
             <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
             <h3 class="relative mb-3 text-sm font-extrabold uppercase tracking-wider text-blue-900 dark:text-[#D6A21E]">Cómo aplico estas capacidades</h3>
             <ol class="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {['Entender el proceso y a las personas involucradas', 'Organizar y validar la información operativa', 'Analizar estados, saldos e indicadores', 'Dar seguimiento a pendientes y coordinar acciones', 'Detectar tareas repetitivas y oportunidades de mejora'].map((step, index) => (
+              {['Entender el proceso, la norma y los puntos de riesgo', 'Consolidar y validar la evidencia operativa', 'Cruzar bases y detectar anomalías o saldos pendientes', 'Monitorear indicadores (KPIs / KRIs) con trazabilidad', 'Automatizar tareas repetitivas con software e IA'].map((step, index) => (
                 <li class="flex gap-3 border-l-2 border-amber-500 pl-3 dark:border-[#D6A21E]">
                   <span class="font-black text-blue-900 dark:text-[#D6A21E]">0{index + 1}</span>
                   <span class="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{step}</span>
@@ -316,20 +493,38 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
             </ol>
           </div>
         </section>
-
-        <section aria-labelledby="direction-heading">
-          <SectionHeading id="direction-heading">Dirección de especialización</SectionHeading>
-          <div class="relative border border-neutral-800 bg-white p-5 shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none">
-            <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
-            <p class="relative text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">Estoy orientando mi especialización técnica hacia redes y ciberseguridad defensiva. A largo plazo, busco avanzar hacia Cyber Threat Intelligence (CTI), conectando esa formación con mi experiencia en análisis de información, investigación, documentación y comprensión de procesos.</p>
-          </div>
-        </section>
       </main>
     </div>
   </div>
 </Layout>
 
 <style>
+  .dossier-hero {
+    background-image: radial-gradient(rgba(17, 24, 39, 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  :global(.dark) .dossier-hero {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  }
+
+  @keyframes dossierFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dossier-card {
+      animation: dossierFadeUp 0.35s ease both;
+    }
+  }
+
   @media (min-width: 768px) {
     .about-profile-card { max-height: calc(100dvh - 6.5rem); }
   }

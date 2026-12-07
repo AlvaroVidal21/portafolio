@@ -9,8 +9,8 @@ interface Props {
   preloadImage?: string;
 }
 
-const DEFAULT_TITLE = "Alva Vidal | Analista de Operaciones y Datos";
-const DEFAULT_DESC = "Politólogo por la UNMSM con experiencia en operaciones, logística, presupuesto y contratos. Uso datos y tecnología para dar seguimiento y mejorar procesos.";
+const DEFAULT_TITLE = "Alva Vidal | Operaciones, Control y Datos";
+const DEFAULT_DESC = "Bachiller en Ciencia Política (UNMSM) y estudiante de Desarrollo de Sistemas (IDAT). Experiencia en cobranzas, calidad, conciliación y análisis de datos operativos.";
 
 const { lockViewport = false, seoTitle = DEFAULT_TITLE, seoDescription = DEFAULT_DESC, preloadImage } = Astro.props;
 
@@ -39,7 +39,7 @@ const currentPage =
     <meta name="generator" content={Astro.generator} />
     <title>{seoTitle}</title>
     <meta name="description" content={seoDescription} />
-    <meta name="keywords" content="Alva Vidal, analista de operaciones, analista de datos, procesos, automatización, logística, presupuesto, contratos, Power BI, Excel, SQL, Lima, Perú" />
+    <meta name="keywords" content="Alva Vidal, prevención de fraude, riesgos, cumplimiento, SPLAFT, MIS, analista de datos, automatización, ciberseguridad, Power BI, Excel, SQL, Python, Lima, Perú" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalUrl} />
 
@@ -61,10 +61,10 @@ const currentPage =
       "@type": "Person",
       "name": "Alvaro Daniel Vidal Velasque",
       "alternateName": "Alvaro Vidal",
-      "jobTitle": ["Analista de Operaciones y Datos", "Politólogo"],
+      "jobTitle": ["Analista de Riesgos, Fraude y Control", "Analista MIS y Datos", "Politólogo"],
       "address": { "@type": "PostalAddress", "addressLocality": "Lima, Perú" },
       "url": siteUrl,
-      "knowsAbout": ["Operaciones", "Análisis de Datos", "Gestión de Procesos", "Logística", "Presupuesto", "Contratos", "Automatización", "Ciencia Política", "Desarrollo de Sistemas"],
+      "knowsAbout": ["Prevención de Fraude", "Gestión de Riesgos", "Cumplimiento SPLAFT", "MIS y Reportería", "SQL", "Python", "Power BI", "Cobranzas y Calidad", "Automatización con IA", "Ciberseguridad", "Ciencia Política", "Desarrollo de Sistemas"],
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad Nacional Mayor de San Marcos" }
     })} />
 
