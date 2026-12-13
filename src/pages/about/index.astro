@@ -13,6 +13,7 @@ const technologyGroups = [
 ];
 
 type ExperienceEntry = {
+  area: 'Control presupuestal' | 'Análisis de datos' | 'Operaciones';
   role: string;
   organization: string;
   period: string;
@@ -69,14 +70,15 @@ const careerHorizon = [
   },
   {
     step: '03 · LARGO PLAZO',
-    title: 'Ciberseguridad Defensiva & CTI',
-    summary: 'Seguir especializándome hacia ciberseguridad defensiva y Cyber Threat Intelligence (CTI), conectando investigación, análisis de procesos y tecnología.',
+    title: 'Riesgo, integridad y cumplimiento con datos',
+    summary: 'Especializarme en prevención de fraude y lavado de activos, usando datos para detectar riesgos y sustentar controles. La ciberseguridad queda como un interés complementario.',
     active: false,
   },
 ];
 
 const featuredExperience: ExperienceEntry[] = [
   {
+    area: 'Análisis de datos',
     role: 'Analista de Información · EDO 2026',
     organization: 'Ministerio de Trabajo y Promoción del Empleo (MTPE) · DISEL',
     period: 'Oct. 2026 – Dic. 2026',
@@ -93,6 +95,7 @@ const featuredExperience: ExperienceEntry[] = [
     },
   },
   {
+    area: 'Control presupuestal',
     role: 'Analista de Información',
     organization: 'Inversiones e Innovaciones Cristhi E.I.R.L.',
     period: 'Ene. 2026 – May. 2026',
@@ -102,6 +105,7 @@ const featuredExperience: ExperienceEntry[] = [
     ],
   },
   {
+    area: 'Control presupuestal',
     role: 'Analista de Presupuesto Administrativo',
     organization: 'Red de Salud de Huarochirí · Planeamiento y Presupuesto',
     period: 'Sep. 2025 – Oct. 2025',
@@ -115,6 +119,7 @@ const featuredExperience: ExperienceEntry[] = [
     },
   },
   {
+    area: 'Control presupuestal',
     role: 'Analista Logístico Administrativo',
     organization: 'EMAPE S.A. · Gerencia de Logística',
     period: 'Ene. 2025 – Ago. 2025',
@@ -128,6 +133,7 @@ const featuredExperience: ExperienceEntry[] = [
     },
   },
   {
+    area: 'Operaciones',
     role: 'Analista de Calidad',
     organization: 'Grupo V&V Soluciones S.A.C.',
     period: 'Ene. 2021 – Dic. 2021',
@@ -142,6 +148,7 @@ const featuredExperience: ExperienceEntry[] = [
     },
   },
   {
+    area: 'Operaciones',
     role: 'Asesor de Cobranzas',
     organization: 'Grupo V&V Soluciones S.A.C.',
     period: 'Jul. 2019 – Oct. 2020',
@@ -153,6 +160,7 @@ const featuredExperience: ExperienceEntry[] = [
 
 const complementaryExperience: ExperienceEntry[] = [
   {
+    area: 'Operaciones',
     role: 'Auxiliar Logístico',
     organization: 'Oficina Nacional de Procesos Electorales (ONPE)',
     period: 'Ago. 2026 – Sep. 2026',
@@ -166,18 +174,21 @@ const complementaryExperience: ExperienceEntry[] = [
     },
   },
   {
+    area: 'Operaciones',
     role: 'Operador de Centro de Cómputo',
     organization: 'ONPE · ODPE Huarochirí · Elecciones Generales 2026',
     period: 'Mar. 2026',
     details: ['Procesamiento de información y soporte operativo bajo protocolos y tiempos críticos.'],
   },
   {
+    area: 'Análisis de datos',
     role: 'Analista de Datos Junior · Back Office',
     organization: 'Servicios Legales Vidal & Vidal E.I.R.L.',
     period: 'Oct. 2024 – Dic. 2024',
     details: ['Procesamiento y validación de datos, reportes en Excel y Power BI y gestión documental.'],
   },
   {
+    area: 'Operaciones',
     role: 'Analista de Concesiones y Contratos',
     organization: 'SERPAR · Subgerencia de Concesiones y Eventos',
     period: 'Jul. 2024 – Sep. 2024',
@@ -195,18 +206,21 @@ const complementaryExperience: ExperienceEntry[] = [
     ],
   },
   {
+    area: 'Operaciones',
     role: 'Analista de Gestión Administrativa',
     organization: 'Grupo V&V Soluciones S.A.C.',
     period: 'May. 2023 – Jun. 2024',
     details: ['Validación de contratos, órdenes de servicio, proveedores y estados de pago.'],
   },
   {
+    area: 'Operaciones',
     role: 'Operador de Centro de Cómputo',
     organization: 'ONPE · ODPE Huarochirí · SER 2022 y ERM 2022',
     period: 'Sep. 2022 – Dic. 2022',
     details: ['Operación de centro de cómputo y procesamiento de información en dos procesos electorales.'],
   },
   {
+    area: 'Análisis de datos',
     role: 'Analista de Datos',
     organization: 'Servicios Legales Vidal & Vidal E.I.R.L.',
     period: 'Ene. 2022 – Jul. 2022',
@@ -291,15 +305,12 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
             Ordeno información operativa, valido procesos y automatizo reportes.
           </h1>
           <p class="relative mt-2 text-sm font-bold text-blue-900 dark:text-[#D6A21E]">
-            Analista de Operaciones, Control y Datos
-            <span class="font-normal text-neutral-500 dark:text-neutral-400"> · Business Operations &amp; Data</span>
+            Analista de control, operaciones y datos
+            <span class="font-normal text-neutral-500 dark:text-neutral-400"> · Bachiller en Ciencia Política (UNMSM)</span>
           </p>
 
           <p class="relative mt-4 max-w-3xl text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
-            Bachiller en Ciencia Política (UNMSM) y estudiante de Desarrollo de Sistemas (IDAT). Tengo experiencia práctica en cobranzas, monitoreo de calidad, conciliación documental y control de presupuesto y pagos.
-          </p>
-          <p class="relative mt-3 max-w-3xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-            Uso Excel, SQL, Power BI y Python para ordenar registros dispersos, detectar pendientes y ahorrar tiempo en tareas repetitivas. Busco aportar en equipos de operaciones financieras, back office, cobranzas o puestos entry de riesgos y control, mientras sigo formándome hacia prevención de fraude y ciberseguridad defensiva.
+            Encuentro lo que no cuadra en procesos, pagos y presupuestos, y lo convierto en hallazgos que se pueden corregir. He trabajado en control presupuestal, conciliación y análisis de información en entidades públicas y privadas, con SQL, Python y Power BI. Me oriento a riesgo, integridad y cumplimiento, con foco en prevención de fraude y lavado de activos.
           </p>
         </header>
 
@@ -337,6 +348,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
           <SectionHeading id="experience-heading">Trayectoria clave y aportes</SectionHeading>
           <div class="relative border-2 border-neutral-900 bg-white p-5 shadow-[5px_5px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none sm:p-6">
             <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
+            <p class="relative mb-4 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Experiencia desarrollada mediante contratos por proyecto.</p>
             <div class="relative space-y-6 border-l-2 border-neutral-900 pl-5 dark:border-neutral-700">
               {featuredExperience.map((job, index) => (
                 <article class="relative space-y-2">
@@ -351,6 +363,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
                     <time class="shrink-0 font-mono text-xs font-semibold text-neutral-500 dark:text-neutral-400">{job.period}</time>
                   </div>
                   <p class="text-sm font-medium text-neutral-500 dark:text-neutral-400">{job.organization}</p>
+                  <p class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">{job.area}</p>
                   <ul class="space-y-1">
                     {job.details.map((detail) => <li class="flex gap-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300"><span aria-hidden="true" class="text-amber-600 dark:text-[#D6A21E]">–</span><span>{detail}</span></li>)}
                   </ul>
@@ -388,6 +401,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
                       <time class="shrink-0 font-mono text-xs font-semibold text-neutral-500 dark:text-neutral-400">{job.period}</time>
                     </div>
                     <p class="text-xs text-neutral-500 dark:text-neutral-400">{job.organization}</p>
+                    <p class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">{job.area}</p>
                     <ul class="space-y-1">
                       {job.details.map((detail) => <li class="flex gap-2 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300"><span aria-hidden="true" class="text-amber-600 dark:text-[#D6A21E]">–</span><span>{detail}</span></li>)}
                     </ul>
@@ -413,7 +427,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
 
         <!-- Horizonte profesional: Hoy -> Mediano -> Largo plazo -->
         <section aria-labelledby="direction-heading">
-          <SectionHeading id="direction-heading">Horizonte profesional · De Operaciones y Control a Ciberseguridad</SectionHeading>
+          <SectionHeading id="direction-heading">Horizonte profesional · De Operaciones y Control a Riesgo, Integridad y Cumplimiento</SectionHeading>
           <div class="grid gap-3 md:grid-cols-3">
             {careerHorizon.map((stage) => (
               <article
@@ -476,7 +490,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
           <SectionHeading id="capabilities-heading">Capacidades clave</SectionHeading>
           <div class="grid gap-3 sm:grid-cols-2">
             <Capability title="Prevención de Fraude y Control Interno" items={['Detección de inconsistencias, descuadres y alertas operativas', 'Conciliación de saldos y validación de evidencia documental', 'Base de ciberseguridad aplicada a accesos y canales digitales']} />
-            <Capability title="Riesgos, Cobranzas y Cumplimiento" items={['Gestión de cartera en mora preventiva, temprana y apoyo judicial', 'Auditoría diaria de calidad y cumplimiento (compliance rate, QA score)', 'Lectura normativa y trazabilidad orientada a estándares SBS/SPLAFT']} />
+            <Capability title="Riesgos, Cobranzas y Cumplimiento" items={['Gestión de cartera en mora preventiva, temprana y apoyo judicial', 'Auditoría diaria de calidad y cumplimiento (compliance rate, QA score)']} />
             <Capability title="Analítica de Datos y Reportería (MIS)" items={['Consultas SQL (joins, agregaciones, detección de anomalías)', 'Tableros de control e indicadores (KPIs / KRIs) en Power BI', 'Excel avanzado (macros, Power Query, Power Automate)']} />
             <Capability title="Automatización e IA para Eficiencia" items={['Scripts en Python (Pandas) para limpieza y conciliación masiva', 'Flujos con embeddings e IA para clasificar texto sin perder control', 'Desarrollo de herramientas internas con trazabilidad en SQLite/PostgreSQL']} />
           </div>
