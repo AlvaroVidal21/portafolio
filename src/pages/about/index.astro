@@ -4,7 +4,6 @@ import Layout from '../../layouts/Layout.astro';
 import fotoPerfil from '../../assets/yoLinkedin.jpeg';
 import TechBadge from '../../components/TechBadge.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
-import Capability from '../../components/Capability.astro';
 
 const technologyGroups = [
   { title: 'Datos y BI (MIS)', technologies: ['excel', 'powerbi', 'sql'] },
@@ -30,28 +29,24 @@ type ExperienceEntry = {
 
 const impactMetrics = [
   {
-    code: 'EVIDENCIA #01',
-    tag: 'Control presupuestal',
-    value: '> S/ 3 millones',
-    label: 'Certificaciones sin compromiso detectadas mediante cruce de bases y tablero en Power BI (Red de Salud de Huarochirí).',
+    entity: 'Red de Salud de Huarochirí', logo: 'huarochiri', width: 24,
+    value: 'Más de S/ 3 millones',
+    label: 'Identifiqué certificaciones presupuestarias sin compromiso y coordiné su regularización con Logística.',
   },
   {
-    code: 'EVIDENCIA #02',
-    tag: 'Conciliación SIGAM/SIAF',
+    entity: 'EMAPE', logo: 'emape', width: 70,
     value: 'S/ 80,000',
-    label: 'Saldos certificados liberados y restituidos mediante revisión documental y trazabilidad (EMAPE S.A.).',
+    label: 'Detecté saldos sin comprometer al cruzar SIGAM y SIAF. Su liberación restituyó la disponibilidad presupuestal.',
   },
   {
-    code: 'EVIDENCIA #03',
-    tag: 'Concesiones · SERPAR',
+    entity: 'SERPAR', logo: 'serpar', width: 24,
     value: '7 parques',
-    label: 'Administré concesiones comerciales y evalué las tarifas por m² según la ubicación de cada negocio dentro del parque.',
+    label: 'Administré concesiones comerciales y evalué las tarifas por m² según la ubicación de cada negocio.',
   },
   {
-    code: 'EVIDENCIA #04',
-    tag: 'Software e IA aplicada',
-    value: '~1 h → ~2 min',
-    label: 'Recodificación automatizada de ocupaciones (181 empresas) con Python, embeddings e IA local/API (Bitácora EDO 2026).',
+    entity: 'MTPE', logo: 'mtpe', width: 108,
+    value: '≈ 1 h → 2 min',
+    label: 'Reduje el tiempo de recodificación de ocupaciones con Bitácora EDO 2026, la aplicación que desarrollé para la encuesta.',
   },
 ];
 
@@ -59,13 +54,13 @@ const careerHorizon = [
   {
     step: '01 · HOY',
     title: 'Riesgos y prevención de fraude',
-    summary: 'Busco un puesto de analista de riesgos y prevención de fraude en el sector financiero donde pueda aplicar mi experiencia en conciliación, control presupuestal y análisis de datos.',
+    summary: 'Busco un puesto de analista de riesgos y prevención de fraude en el sector público o privado donde pueda aplicar mi experiencia en conciliación, control presupuestal y análisis de datos.',
     active: true,
   },
   {
     step: '02 · MEDIANO PLAZO',
     title: 'Monitoreo y automatización de controles',
-    summary: 'Quiero profundizar en la investigación de alertas en banca o fintech y aplicar SQL, Power BI y Python al monitoreo de operaciones.',
+    summary: 'Quiero profundizar en la investigación de alertas en contratos, pagos y operaciones financieras y aplicar SQL, Power BI y Python al monitoreo de operaciones.',
     active: false,
   },
   {
@@ -268,62 +263,40 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
       </aside>
 
       <main class="min-w-0 space-y-6 md:w-[71%]">
-        <!-- Hero tipo Expediente Técnico -->
-        <header class="dossier-hero relative overflow-hidden border-2 border-neutral-900 bg-white p-5 shadow-[6px_6px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none sm:p-7">
-          <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
-          <div class="relative mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-2.5 dark:border-neutral-700">
-            <span class="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
-              EXPEDIENTE · ALVA-2026 // LIMA, PERÚ
-            </span>
-            <span class="inline-flex items-center gap-1.5 border-2 border-neutral-900 bg-amber-300 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-950 shadow-[2px_2px_0_#111827] dark:border-neutral-700 dark:bg-[#D6A21E] dark:shadow-none">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-700" aria-hidden="true"></span>
-              Disponible
+        <header class="relative border-2 border-neutral-900 bg-white p-5 shadow-[5px_5px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-blue-900 dark:text-[#D6A21E]">
+            <p>Riesgos · Prevención de fraude · Automatización</p>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-neutral-600 dark:text-neutral-300">
+              <span class="size-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>Disponible
             </span>
           </div>
-
-          <h1 class="relative max-w-3xl text-2xl font-black leading-[1.12] tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-4xl">
+          <h1 class="mt-2 text-2xl font-black leading-tight tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-4xl">
             Analista de Control Financiero y Datos
           </h1>
-          <p class="relative mt-2 text-sm font-bold text-blue-900 dark:text-[#D6A21E]">
-            Riesgos · Prevención de Fraude · Automatización
-          </p>
-
-          <div class="relative mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
-            <p class="text-base leading-relaxed">Cuento con experiencia en análisis financiero, control presupuestal, gestión de operaciones y evaluación de información en los sectores público y privado.</p>
-            <p>Mi trabajo se centra en identificar inconsistencias, investigar sus causas y desarrollar soluciones que mejoren la trazabilidad, el control y la eficiencia de los procesos. Para ello, combino el análisis estadístico con herramientas de programación y automatización.</p>
-            <div class="space-y-1">
-              <p class="text-base font-semibold"><span aria-hidden="true">🇵🇪</span> Bachiller en Ciencia Política (UNMSM, Perú)</p>
-              <p class="text-sm font-medium"><span aria-hidden="true">🇨🇴</span> Especialidad en Derecho Internacional (Universidad Simón Bolívar, Colombia)</p>
-            </div>
-            <p>Complemento mi formación con estudios técnicos en Desarrollo de Sistemas.</p>
-            <p>Actualmente, oriento mi especialización hacia la gestión de riesgos y la prevención de fraude en el sector financiero.</p>
+          <div class="mt-2 space-y-0.5 text-neutral-600 dark:text-neutral-300">
+            <p class="flex gap-2 text-[13px] font-medium"><span aria-hidden="true">🇵🇪</span> Bachiller en Ciencia Política (UNMSM, Perú)</p>
+            <p class="flex gap-2 text-xs"><span aria-hidden="true">🇨🇴</span> Especialidad en Derecho Internacional (Universidad Simón Bolívar, Colombia)</p>
+          </div>
+          <div class="mt-4 space-y-2 border-t border-neutral-200 pt-4 text-sm leading-relaxed text-neutral-700 dark:border-neutral-700 dark:text-neutral-300">
+            <p>Trabajo con presupuestos, contratos y datos operativos en los sectores público y privado. Combino el análisis estadístico y la programación para investigar diferencias en los registros, rastrear su origen y automatizar reportes.</p>
+            <p>Oriento mi especialización hacia la gestión de riesgos, el control interno y la prevención del fraude, con interés en fortalecer la integridad en entidades públicas y empresas privadas.</p>
           </div>
         </header>
 
-        <!-- 4 Tarjetas de Evidencia / Logros -->
-        <section aria-labelledby="evidence-heading">
-          <SectionHeading id="evidence-heading">Evidencia verificable</SectionHeading>
-          <div class="grid gap-3.5 sm:grid-cols-2">
-            {impactMetrics.map((metric, idx) => (
-              <article
-                class="dossier-card relative border-2 border-neutral-900 bg-white p-4 shadow-[4px_4px_0_#111827] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none"
-                style={`animation-delay: ${idx * 60}ms`}
-              >
-                <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
-                <div class="relative mb-2 flex items-center justify-between gap-2">
-                  <span class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
-                    {metric.code}
-                  </span>
-                  <span class="-rotate-1 border border-neutral-900 bg-amber-300 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-amber-950 dark:border-neutral-700 dark:bg-[#D6A21E]">
-                    {metric.tag}
-                  </span>
+        <section aria-labelledby="achievements-heading">
+          <SectionHeading id="achievements-heading">Logros</SectionHeading>
+          <div class="grid gap-3 sm:grid-cols-2">
+            {impactMetrics.map((metric) => (
+              <article class="border border-neutral-900 bg-white p-4 shadow-[3px_3px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none">
+                <div class="flex items-center gap-2">
+                  <h3 class="inline-flex items-center gap-2 border border-neutral-300 bg-white px-2 py-1 text-xs font-bold leading-tight text-neutral-900">
+                    <img src={`/images/entidades/${metric.logo}.png`} alt="" width={metric.width} height="24" class="h-6 shrink-0 object-contain" />
+                    {metric.entity}
+                  </h3>
+                  <span aria-hidden="true" class="h-px flex-1 bg-neutral-200 dark:bg-neutral-700"></span>
                 </div>
-                <p class="relative text-2xl font-black tabular-nums leading-tight text-blue-900 dark:text-[#D6A21E]">
-                  {metric.value}
-                </p>
-                <p class="relative mt-1.5 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">
-                  {metric.label}
-                </p>
+                <p class="mt-3 text-2xl font-black leading-tight tracking-tight text-blue-900 dark:text-[#D6A21E]">{metric.value}</p>
+                <p class="mt-1.5 text-[13px] leading-relaxed text-neutral-700 dark:text-neutral-300">{metric.label}</p>
               </article>
             ))}
           </div>
@@ -446,53 +419,24 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
 
         <section aria-labelledby="education-heading">
           <SectionHeading id="education-heading">Formación y credenciales</SectionHeading>
-          <div class="grid gap-3 sm:grid-cols-2">
-            <article class="relative border border-neutral-800 bg-white p-4 shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none">
-              <h3 class="font-extrabold text-blue-900 dark:text-[#D6A21E]">Bachiller en Ciencia Política</h3>
-              <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Universidad Nacional Mayor de San Marcos · 2016–2021</p>
-              <p class="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Base sólida en marco normativo, instituciones, cumplimiento regulatorio y análisis de riesgo.</p>
-            </article>
-            <article class="relative border border-neutral-800 bg-white p-4 shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none">
-              <h3 class="font-extrabold text-blue-900 dark:text-[#D6A21E]">Especialidad en Derecho Internacional</h3>
-              <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Universidad Simón Bolívar · Colombia · 2021</p>
-              <p class="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Comprensión de normas, estándares internacionales y trazabilidad entre actores e instituciones.</p>
-            </article>
-            <article class="relative border border-neutral-800 bg-white p-4 shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none">
-              <h3 class="font-extrabold text-blue-900 dark:text-[#D6A21E]">Desarrollo de Sistemas Frontend y Backend</h3>
-              <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">IDAT · En curso · 4.º ciclo</p>
-              <p class="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Diferencial técnico para construir herramientas propias, consultas SQL y automatizaciones de control.</p>
-            </article>
-            <article class="relative border border-neutral-800 bg-white p-4 shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none sm:col-span-2">
-              <h3 class="font-extrabold text-blue-900 dark:text-[#D6A21E]">Credenciales verificables</h3>
-              <ul class="mt-2 space-y-1 text-sm text-neutral-700 dark:text-neutral-300">
+          <div class="divide-y divide-neutral-200 border-y border-neutral-300 text-xs leading-relaxed text-neutral-700 dark:divide-neutral-700 dark:border-neutral-600 dark:text-neutral-300">
+            <div class="grid gap-1 py-3 lg:grid-cols-[8rem_1fr]">
+              <h3 class="font-bold text-blue-900 dark:text-[#D6A21E]">Estudios</h3>
+              <ul class="space-y-1">
+                <li>Ciencia Política · Universidad Nacional Mayor de San Marcos · 2016–2021</li>
+                <li>Derecho Internacional · Universidad Simón Bolívar · 2021</li>
+                <li>Desarrollo de Sistemas Frontend y Backend · IDAT · 4.º ciclo en curso</li>
+              </ul>
+            </div>
+            <div class="grid gap-1 py-3 lg:grid-cols-[8rem_1fr]">
+              <h3 class="font-bold text-blue-900 dark:text-[#D6A21E]">Credenciales</h3>
+              <ul class="space-y-1">
                 <li>Estados Financieros · 220 horas · 2025</li>
                 <li><a class="underline decoration-amber-500 underline-offset-2 hover:text-blue-900 dark:hover:text-[#D6A21E]" href="/certificaciones">Análisis de Datos con Excel · Universidad Nacional de Ingeniería · 120 h · 2024 →</a></li>
                 <li><a class="underline decoration-amber-500 underline-offset-2 hover:text-blue-900 dark:hover:text-[#D6A21E]" href="https://www.credly.com/badges/eec83e06-7d68-4c48-8acf-c57c15478ca7/linked_in_profile" target="_blank" rel="noopener noreferrer">Ethical Hacker Certification · Cisco · 2026 ↗</a></li>
                 <li><a class="underline decoration-amber-500 underline-offset-2 hover:text-blue-900 dark:hover:text-[#D6A21E]" href="https://www.credly.com/badges/f54c977e-5502-4d52-a100-5e30247a8a07/linked_in_profile" target="_blank" rel="noopener noreferrer">Introducción a la Ciberseguridad · Cisco · 2024 ↗</a></li>
               </ul>
-            </article>
-          </div>
-        </section>
-
-        <section aria-labelledby="capabilities-heading">
-          <SectionHeading id="capabilities-heading">Capacidades clave</SectionHeading>
-          <div class="grid gap-3 sm:grid-cols-2">
-            <Capability title="Prevención de Fraude y Control Interno" items={['Detección de inconsistencias, descuadres y alertas operativas', 'Conciliación de saldos y validación de evidencia documental', 'Base de ciberseguridad aplicada a accesos y canales digitales']} />
-            <Capability title="Gestión de concesiones y análisis financiero" items={['Seguimiento de contratos y estados de cuenta', 'Análisis de ingresos, gastos y rentabilidad', 'Evaluación de tarifas por m² según ubicación']} />
-            <Capability title="Analítica de Datos y Reportería (MIS)" items={['Consultas SQL (joins, agregaciones, detección de anomalías)', 'Tableros de control e indicadores (KPIs / KRIs) en Power BI', 'Excel avanzado (macros, Power Query, Power Automate)']} />
-            <Capability title="Automatización e IA para Eficiencia" items={['Scripts en Python (Pandas) para limpieza y conciliación masiva', 'Flujos con embeddings e IA para clasificar texto sin perder control', 'Desarrollo de herramientas internas con trazabilidad en SQLite/PostgreSQL']} />
-          </div>
-          <div class="relative mt-3 border border-neutral-800 bg-white p-5 shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none">
-            <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
-            <h3 class="relative mb-3 text-sm font-extrabold uppercase tracking-wider text-blue-900 dark:text-[#D6A21E]">Cómo aplico estas capacidades</h3>
-            <ol class="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {['Entender el proceso, la norma y los puntos de riesgo', 'Consolidar y validar la evidencia operativa', 'Cruzar bases y detectar anomalías o saldos pendientes', 'Monitorear indicadores (KPIs / KRIs) con trazabilidad', 'Automatizar tareas repetitivas con software e IA'].map((step, index) => (
-                <li class="flex gap-3 border-l-2 border-amber-500 pl-3 dark:border-[#D6A21E]">
-                  <span class="font-black text-blue-900 dark:text-[#D6A21E]">0{index + 1}</span>
-                  <span class="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{step}</span>
-                </li>
-              ))}
-            </ol>
+            </div>
           </div>
         </section>
       </main>
@@ -501,32 +445,6 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
 </Layout>
 
 <style>
-  .dossier-hero {
-    background-image: radial-gradient(rgba(17, 24, 39, 0.08) 1px, transparent 1px);
-    background-size: 16px 16px;
-  }
-
-  :global(.dark) .dossier-hero {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  }
-
-  @keyframes dossierFadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .dossier-card {
-      animation: dossierFadeUp 0.35s ease both;
-    }
-  }
-
   @media (min-width: 768px) {
     .about-profile-card { max-height: calc(100dvh - 6.5rem); }
   }
