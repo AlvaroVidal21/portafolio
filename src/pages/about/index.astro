@@ -58,20 +58,20 @@ const impactMetrics = [
 const careerHorizon = [
   {
     step: '01 · HOY',
-    title: 'Operaciones y control financiero',
-    summary: 'Analizo ingresos, gastos y presupuestos, concilio saldos y automatizo reportes para dar seguimiento a contratos y operaciones.',
+    title: 'Riesgos y prevención de fraude',
+    summary: 'Busco un puesto de analista de riesgos y prevención de fraude en el sector financiero donde pueda aplicar mi experiencia en conciliación, control presupuestal y análisis de datos.',
     active: true,
   },
   {
     step: '02 · MEDIANO PLAZO',
-    title: 'Prevención de Fraude, Riesgos & MIS con Datos',
-    summary: 'Consolidar base normativa y operativa en banca o fintechs, aplicando SQL, Power BI y Python para detectar inconsistencias, monitorear indicadores y automatizar controles.',
+    title: 'Monitoreo y automatización de controles',
+    summary: 'Quiero profundizar en la investigación de alertas en banca o fintech y aplicar SQL, Power BI y Python al monitoreo de operaciones.',
     active: false,
   },
   {
-    step: '03 · LARGO PLAZO',
-    title: 'Riesgo, integridad y cumplimiento con datos',
-    summary: 'Especializarme en prevención de fraude y lavado de activos, usando datos para detectar riesgos y sustentar controles. La ciberseguridad queda como un interés complementario.',
+    step: '03 · EN 3 A 5 AÑOS',
+    title: 'Ciberseguridad e inteligencia de amenazas',
+    summary: 'Mi objetivo es especializarme en ciberseguridad defensiva y aplicar el análisis de datos y la investigación a la inteligencia de amenazas (Cyber Threat Intelligence, CTI).',
     active: false,
   },
 ];
@@ -216,8 +216,8 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
 
 <Layout
   preloadImage={lcpImage.src}
-  seoTitle="Operaciones, Control y Datos | Alva Vidal"
-  seoDescription="Analista de operaciones y datos con experiencia en gestión de concesiones en siete parques de SERPAR, análisis financiero, control presupuestal y automatización."
+  seoTitle="Analista de Control Financiero y Datos | Alva Vidal"
+  seoDescription="Analista de Control Financiero y Datos con experiencia en control presupuestal y automatización. Mi objetivo profesional es la gestión de riesgos y la prevención de fraude."
 >
   <div class="mx-auto max-w-6xl pb-12">
     <div class="flex flex-col items-start gap-5 md:flex-row">
@@ -235,7 +235,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
             <p class="mt-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
               // LIMA, PE · DISPONIBLE
             </p>
-            <p class="mt-1 text-xs font-semibold leading-relaxed tracking-wide text-neutral-600 dark:text-neutral-300">Operaciones, Control y Datos</p>
+            <p class="mt-1 text-xs font-semibold leading-relaxed tracking-wide text-neutral-600 dark:text-neutral-300">Analista de Control Financiero y Datos</p>
           </div>
 
           <div class="shrink-0 space-y-2 border-b-2 border-neutral-900 px-4 py-3 dark:border-neutral-700">
@@ -281,20 +281,19 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
             </span>
           </div>
 
-          <p class="relative mb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-900 dark:text-[#D6A21E]">
-            Operaciones · Control financiero · Datos
-          </p>
           <h1 class="relative max-w-3xl text-2xl font-black leading-[1.12] tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-4xl">
-            Ordeno información operativa, valido procesos y automatizo reportes.
+            Analista de Control Financiero y Datos
           </h1>
           <p class="relative mt-2 text-sm font-bold text-blue-900 dark:text-[#D6A21E]">
-            Analista de control, operaciones y datos
-            <span class="font-normal text-neutral-500 dark:text-neutral-400"> · Bachiller en Ciencia Política (UNMSM)</span>
+            Riesgos · Prevención de Fraude · Automatización
           </p>
 
-          <p class="relative mt-4 max-w-3xl text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
-            En SERPAR administré concesiones en siete parques y analicé cómo variaban las tarifas por m² según la ubicación de cada negocio. He trabajado en control presupuestal, conciliación y análisis de información en entidades públicas y privadas, con SQL, Python y Power BI. Me oriento a riesgo, integridad y cumplimiento, con foco en prevención de fraude y lavado de activos.
-          </p>
+          <div class="relative mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p class="text-base leading-relaxed">Cuento con experiencia en análisis financiero, control presupuestal, gestión de operaciones y evaluación de información en los sectores público y privado.</p>
+            <p>Mi trabajo se centra en identificar inconsistencias, investigar sus causas y desarrollar soluciones que mejoren la trazabilidad, el control y la eficiencia de los procesos. Para ello, combino el análisis estadístico con herramientas de programación y automatización.</p>
+            <p>Soy bachiller en Ciencia Política por la UNMSM y complemento mi formación con estudios técnicos en Desarrollo de Sistemas, integrando una perspectiva institucional, analítica y tecnológica.</p>
+            <p>Actualmente, oriento mi especialización hacia la gestión de riesgos y la prevención de fraude en el sector financiero.</p>
+          </div>
         </header>
 
         <!-- 4 Tarjetas de Evidencia / Logros -->
@@ -412,7 +411,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
 
         <!-- Horizonte profesional: Hoy -> Mediano -> Largo plazo -->
         <section aria-labelledby="direction-heading">
-          <SectionHeading id="direction-heading">Horizonte profesional · De Operaciones y Control a Riesgo, Integridad y Cumplimiento</SectionHeading>
+          <SectionHeading id="direction-heading">Horizonte profesional</SectionHeading>
           <div class="grid gap-3 md:grid-cols-3">
             {careerHorizon.map((stage) => (
               <article
