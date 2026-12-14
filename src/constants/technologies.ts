@@ -33,6 +33,32 @@ export const TECNOLOGIAS: Record<string, TechnologyConfig> = {
     label: "Java",
     svgPath: "/IconsTec/Java.svg",
   },
+  javascript: {
+    bg: "bg-yellow-200 border-yellow-950 dark:bg-yellow-900/30 dark:border-yellow-800",
+    text: "text-yellow-950 dark:text-yellow-400",
+    label: "JavaScript",
+  },
+
+  react: {
+    bg: "bg-cyan-200 border-cyan-950 dark:bg-cyan-900/30 dark:border-cyan-800",
+    text: "text-cyan-950 dark:text-cyan-400",
+    label: "React",
+    icon: "⚛",
+  },
+
+  telegram: {
+    bg: "bg-sky-200 border-sky-950 dark:bg-sky-900/30 dark:border-sky-800",
+    text: "text-sky-950 dark:text-sky-400",
+    label: "Telegram",
+    svgPath: "/IconsTec/Telegram.svg",
+  },
+
+  llamacpp: {
+    bg: "bg-violet-200 border-violet-950 dark:bg-violet-900/30 dark:border-violet-800",
+    text: "text-violet-950 dark:text-violet-400",
+    label: "llama.cpp",
+  },
+
   typescript: {
     bg: "bg-blue-200 border-blue-950 dark:bg-blue-900/30 dark:border-blue-800",
     text: "text-blue-950 dark:text-blue-400",
