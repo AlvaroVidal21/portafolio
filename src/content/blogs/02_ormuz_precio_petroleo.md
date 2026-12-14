@@ -2,6 +2,7 @@
 title: "De Ormuz al pasaje: guerra, petróleo y movilidad cara"
 author: Alva Vidal
 description: "Una lectura político-financiera sobre cómo el riesgo geopolítico en Irán y Estados Unidos encarece petróleo, jet fuel y transporte."
+logo: "/images/blogs/logos/petroleo.svg"
 ---
 
 ## [1] La geopolítica también se paga en el pasaje

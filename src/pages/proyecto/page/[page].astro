@@ -1,16 +1,12 @@
 ---
 import { getCollection } from "astro:content";
+import { sortProjects } from "../../../constants/projectOrder";
 import Layout from "../../../layouts/Layout.astro";
 import ProjectCard from "../../../components/ProjectCard.astro";
 
 const PER_PAGE = 4;
 const proyectos = await getCollection("proyectos");
-const projectOrder = ["05_bitacora_edo2026", "02_automatizaciones_siaf", "03_job_tracker", "04_gastos_hogar", "01_fiados"];
-const orderedProjects = [...proyectos].sort((a, b) => {
-  const aIndex = projectOrder.indexOf(a.id.toLowerCase());
-  const bIndex = projectOrder.indexOf(b.id.toLowerCase());
-  return (aIndex < 0 ? Number.MAX_SAFE_INTEGER : aIndex) - (bIndex < 0 ? Number.MAX_SAFE_INTEGER : bIndex);
-});
+const orderedProjects = sortProjects(proyectos);
 const totalPages = Math.ceil(proyectos.length / PER_PAGE);
 
 export async function getStaticPaths() {

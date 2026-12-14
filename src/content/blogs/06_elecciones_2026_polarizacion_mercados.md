@@ -2,6 +2,7 @@
 title: "Qué nos dice la polarización de 2026: política, clivajes y mercados"
 author: Alva Vidal
 description: "La elección más ajustada de la historia peruana revela un país escindido por clivajes profundos. Analizamos la polarización desde la teoría política y la reacción de los mercados financieros en tres actos."
+logo: "/images/blogs/logos/elecciones.svg"
 ---
 
 ## Un país que se parte en dos

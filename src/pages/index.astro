@@ -5,14 +5,12 @@ import Layout from "../layouts/Layout.astro";
 import perfil from "../assets/perfil01.jpg";
 import BlogCard from "../components/BlogCard.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import ScrollNav from "../components/ScrollNav.astro";
+import { sortProjects } from "../constants/projectOrder";
 
 const posts = await getCollection("blogs");
 const proyectos = await getCollection("proyectos");
-const recentPosts = posts.slice(0, 3);
-const featuredProjectOrder = ["05_bitacora_edo2026", "02_automatizaciones_siaf", "03_job_tracker"];
-const featuredProjects = featuredProjectOrder
-  .map((id) => proyectos.find((project) => project.id.toLowerCase() === id.toLowerCase()))
-  .filter((project) => project !== undefined);
+const orderedProjects = sortProjects(proyectos);
 
 const lcpImage = await getImage({
   src: perfil,
@@ -104,20 +102,23 @@ const lcpImage = await getImage({
         <!-- ── header de sección ── -->
         <div class="flex shrink-0 items-center justify-between gap-4 border-b-2 border-neutral-900 dark:border-neutral-700 pb-1">
           <h2 class="text-base font-extrabold tracking-tight text-neutral-900 dark:text-neutral-50 md:text-lg">
-            Blogs recientes
+            Posts
           </h2>
+<div class="flex shrink-0 items-center gap-4">
+<ScrollNav target="posts-track" axis="y" previous="Post anterior" next="Post siguiente" />
           <a
             href="/blog"
             class="inline-block -rotate-1 border-2 border-neutral-900 dark:border-neutral-700 bg-amber-300 dark:bg-[#D6A21E] px-2.5 py-0.5 text-xs font-extrabold tracking-wide text-amber-950 dark:text-amber-950 shadow-[3px_3px_0_#111827] dark:shadow-none transition-transform hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
           >
             Ver todos
           </a>
+</div>
         </div>
 
         <!-- ── tarjetas de posts ── -->
-        <div class="flex flex-col gap-1.5 md:min-h-0 md:flex-1 lg:overflow-hidden">
+        <div id="posts-track" role="region" aria-label="Posts, de arriba abajo" class="scroll-track posts-track relative grid snap-y snap-proximity gap-4 scroll-py-2.5 overflow-y-auto px-2.5 py-2.5 lg:min-h-0 lg:flex-1">
           {
-            recentPosts.map((post) => {
+            posts.map((post) => {
               const { id, data } = post;
               const { title, author, description } = data;
 
@@ -128,6 +129,7 @@ const lcpImage = await getImage({
                   title={title}
                   author={author}
                   description={description}
+                  logo={data.logo}
                 />
               );
             })
@@ -138,26 +140,29 @@ const lcpImage = await getImage({
 
     <!-- ╔══════════════════════════════════════════════╗
          ║   S E C C I Ó N   I N F E R I O R          ║
-         ║   Proyectos destacados (grid 3 col)        ║
+         ║   Proyectos destacados (carrusel)          ║
          ╚══════════════════════════════════════════════╝ -->
-    <section class="flex flex-col gap-1.5 md:min-h-0 md:gap-2 md:pb-2 lg:flex-[1.4] lg:overflow-hidden">
+    <section class="flex flex-col gap-1.5 md:min-h-0 md:gap-2 md:pb-2 lg:flex-[1.5] lg:overflow-hidden">
       <!-- ── header de sección ── -->
       <div class="flex shrink-0 items-center justify-between gap-4 border-b-2 border-neutral-900 dark:border-neutral-700 pb-1">
         <h2 class="text-base font-extrabold tracking-tight text-neutral-900 dark:text-neutral-50 md:text-lg">
-          Proyectos destacados
+          Proyectos
         </h2>
+<div class="flex shrink-0 items-center gap-4">
+<ScrollNav target="projects-track" axis="x" previous="Proyectos anteriores" next="Proyectos siguientes" />
         <a
           href="/proyecto"
           class="inline-block rotate-1 border-2 border-neutral-900 dark:border-neutral-700 bg-amber-300 dark:bg-[#D6A21E] px-2.5 py-0.5 text-xs font-extrabold tracking-wide text-amber-950 dark:text-amber-950 shadow-[3px_3px_0_#111827] dark:shadow-none transition-transform hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
         >
           Ver todos
         </a>
+</div>
       </div>
 
-      <!-- ── grid de tarjetas ── -->
-<div class="grid grid-cols-1 gap-3 md:min-h-0 md:grid-cols-2 md:items-stretch lg:flex-1 lg:grid-cols-3 lg:overflow-hidden lg:max-h-60">
+      <!-- ── carrusel de tarjetas ── -->
+      <div id="projects-track" role="region" aria-label="Proyectos, de izquierda a derecha" class="scroll-track projects-track relative grid snap-x snap-mandatory grid-flow-col gap-5 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-px-2.5 px-2.5 py-2.5 lg:min-h-0 lg:flex-1">
         {
-          featuredProjects.map((project) => {
+          orderedProjects.map((project) => {
             const { id, data } = project;
             const { title, author, description, technologies, status, github } = data;
 
@@ -182,6 +187,15 @@ const lcpImage = await getImage({
 </Layout>
 
 <style>
+  .scroll-track:focus-visible { outline: 2px solid #b45309; outline-offset: -2px; }
+  /* El recorrido se indica con las flechas, el contador y la tarjeta que asoma. */
+  .projects-track { grid-auto-columns: 86%; scrollbar-width: none; }
+  /* Siempre caben tres posts: el cuarto se alcanza con las flechas. */
+  .posts-track { --row: 9.5rem; grid-auto-rows: var(--row); align-content: start; max-height: calc(3 * var(--row) + 2 * 1rem + 1.25rem); scrollbar-width: none; }
+  @media (min-width: 768px) { .projects-track { grid-auto-columns: calc((100% - 2.5rem) / 3); } }
+  @media (min-width: 1024px) {
+    .posts-track { grid-auto-rows: calc((100% - 2rem) / 3); max-height: none; }
+  }
   .career-track {
     container-type: inline-size;
     display: grid;

@@ -26,7 +26,7 @@ const statusStyles: Record<string, string> = {
   class:list={[
     "relative min-h-0 border border-neutral-800 dark:border-neutral-600 bg-white dark:bg-neutral-900",
     compact
-      ? "flex flex-col p-2 shadow-[4px_4px_0_#111827] dark:shadow-none"
+      ? "flex h-full snap-start flex-col p-3 lg:[@media(max-height:840px)]:py-2 shadow-[4px_4px_0_#111827] dark:shadow-none"
       : "p-4 shadow-[5px_5px_0_#111827] dark:shadow-none",
   ]}
 >
@@ -43,7 +43,7 @@ const statusStyles: Record<string, string> = {
       compact ? "flex-1 overflow-hidden" : "",
       compact ? "space-y-0.5" : "space-y-2",
     ]}>
-      <div class="flex items-center justify-between gap-2">
+      <div class:list={["items-center justify-between gap-2", compact ? "hidden" : "flex"]}>
         <div class="flex items-center gap-2">
           <span class:list={["h-px bg-amber-700/70 dark:bg-[#D6A21E]/50", compact ? "w-5" : "w-6"]}></span>
         </div>
@@ -84,7 +84,7 @@ const statusStyles: Record<string, string> = {
       <p
         class:list={[
           "leading-relaxed text-neutral-600 dark:text-neutral-400",
-          compact ? "text-sm line-clamp-1" : "text-sm line-clamp-3",
+          compact ? "text-[13px] leading-snug line-clamp-2 lg:[@media(max-height:840px)]:line-clamp-1" : "text-sm line-clamp-3",
         ]}
       >
         {description}
@@ -113,7 +113,7 @@ const statusStyles: Record<string, string> = {
           compact ? "self-start px-3 py-1 text-xs" : "px-4 py-1.5 text-xs",
         ]}
       >
-        Ver mas
+        Ver más
       </a>
     </div>
   </div>

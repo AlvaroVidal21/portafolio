@@ -1,0 +1,91 @@
+---
+// Flechas y contador para una lista desplazable. Se apagan cuando no queda nada por recorrer.
+interface Props {
+  target: string;
+  axis: "x" | "y";
+  previous: string;
+  next: string;
+}
+
+const { target, axis, previous, next } = Astro.props;
+const buttons = [
+  { step: -1, label: previous, arrow: axis === "x" ? "←" : "↑" },
+  { step: 1, label: next, arrow: axis === "x" ? "→" : "↓" },
+];
+---
+
+<div class="flex items-center gap-1.5" data-scroll-nav={target} data-axis={axis}>
+  <span data-scroll-count class="mr-1 text-xs tabular-nums text-neutral-600 dark:text-neutral-400"></span>
+  {buttons.map(({ step, label, arrow }) => (
+    <button
+      type="button"
+      data-step={step}
+      aria-label={label}
+      aria-controls={target}
+      class="flex size-8 cursor-pointer items-center justify-center border-2 border-neutral-900 bg-white text-sm font-extrabold text-neutral-900 transition-colors hover:bg-neutral-900 hover:text-neutral-50 aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:hover:bg-white aria-disabled:hover:text-neutral-900 dark:border-neutral-600 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-100 dark:hover:text-neutral-900 dark:aria-disabled:hover:bg-neutral-900 dark:aria-disabled:hover:text-neutral-100"
+    >
+      <span aria-hidden="true">{arrow}</span>
+    </button>
+  ))}
+</div>
+
+<script>
+  function setupScrollNav(nav: HTMLElement) {
+    const track = document.getElementById(nav.dataset.scrollNav ?? "");
+    const count = nav.querySelector<HTMLElement>("[data-scroll-count]");
+    if (!track || !count || nav.dataset.ready) return;
+    nav.dataset.ready = "true";
+
+    const horizontal = nav.dataset.axis === "x";
+    const list = () => [...track.children] as HTMLElement[];
+    const buttons = [...nav.querySelectorAll<HTMLButtonElement>("[data-step]")];
+    const position = () => (horizontal ? track.scrollLeft : track.scrollTop);
+    const limit = () => (horizontal ? track.scrollWidth - track.clientWidth : track.scrollHeight - track.clientHeight);
+    const size = (item: HTMLElement) => (horizontal ? item.offsetWidth : item.offsetHeight);
+    // Distancia de cada tarjeta respecto de la primera: es donde se detiene el desplazamiento.
+    const start = (item: HTMLElement) =>
+      horizontal ? item.offsetLeft - list()[0].offsetLeft : item.offsetTop - list()[0].offsetTop;
+
+    const update = () => {
+      const items = list();
+      if (!items.length) return;
+      const max = limit();
+      if (max > 4) track.tabIndex = 0;
+      else track.removeAttribute("tabindex");
+
+      const from = position();
+      const to = from + (horizontal ? track.clientWidth : track.clientHeight);
+      const visible = items.flatMap((item, index) =>
+        start(item) >= from - 12 && start(item) + size(item) <= to + 12 ? [index + 1] : [],
+      );
+      if (visible.length) {
+        const [first, last] = [visible[0], visible[visible.length - 1]];
+        count.textContent = `${first === last ? first : `${first}–${last}`} de ${items.length}`;
+      }
+      buttons.forEach((button) => {
+        const atEnd = Number(button.dataset.step) < 0 ? from <= 4 : from >= max - 4;
+        button.setAttribute("aria-disabled", String(atEnd));
+      });
+    };
+
+    buttons.forEach((button) =>
+      button.addEventListener("click", () => {
+        const from = position();
+        const stops = list().map(start);
+        const stop = Number(button.dataset.step) < 0
+          ? stops.filter((value) => value < from - 4).pop() ?? 0
+          : stops.find((value) => value > from + 4) ?? limit();
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        track.scrollTo({ [horizontal ? "left" : "top"]: stop, behavior: reduced ? "instant" : "smooth" });
+      }),
+    );
+    track.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  }
+
+  const setupAll = () => document.querySelectorAll<HTMLElement>("[data-scroll-nav]").forEach(setupScrollNav);
+  // En desarrollo este módulo puede cargar después de "astro:page-load"; por eso también se ejecuta ahora.
+  setupAll();
+  document.addEventListener("astro:page-load", setupAll);
+</script>
