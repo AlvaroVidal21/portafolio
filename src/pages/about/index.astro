@@ -43,9 +43,9 @@ const impactMetrics = [
   },
   {
     code: 'EVIDENCIA #03',
-    tag: 'Calidad y cumplimiento',
-    value: '15–25 asesores',
-    label: 'Auditoría diaria de llamadas de cobranza con scorecard ampliado, compliance rate y QA score (Grupo V&V).',
+    tag: 'Concesiones · SERPAR',
+    value: '7 parques',
+    label: 'Administré concesiones comerciales y evalué las tarifas por m² según la ubicación de cada negocio dentro del parque.',
   },
   {
     code: 'EVIDENCIA #04',
@@ -58,8 +58,8 @@ const impactMetrics = [
 const careerHorizon = [
   {
     step: '01 · HOY',
-    title: 'Operaciones, Control, Cobranzas y Entrada a Riesgos / Fraude',
-    summary: 'Busco aportar de inmediato en operaciones financieras, back office, cobranzas o puestos entry de riesgos, cumplimiento y monitoreo, sumando orden documental y manejo de datos.',
+    title: 'Operaciones y control financiero',
+    summary: 'Analizo ingresos, gastos y presupuestos, concilio saldos y automatizo reportes para dar seguimiento a contratos y operaciones.',
     active: true,
   },
   {
@@ -134,26 +134,27 @@ const featuredExperience: ExperienceEntry[] = [
   },
   {
     area: 'Operaciones',
-    role: 'Analista de Calidad',
-    organization: 'Grupo V&V Soluciones S.A.C.',
-    period: 'Ene. 2021 – Dic. 2021',
+    role: 'Analista de Concesiones y Contratos',
+    organization: 'SERPAR · Subgerencia de Concesiones y Eventos',
+    period: 'Jul. 2024 – Sep. 2024',
     details: [
-      'Audité diariamente llamadas de cobranza de 15 a 25 operadores usando scorecard de plantilla ampliado con ítems propios.',
-      'Monitoreé KPIs de compliance rate, QA score, compromiso de pago, adherencia y calibración, dando retroalimentación directa al equipo.',
+      'Administré concesiones comerciales en siete parques y elaboré estados de cuenta de los concesionarios.',
+      'Analicé los ingresos, los gastos y la rentabilidad de los parques.',
+      'Procesé de 20 a 50 solicitudes diarias y de 2 a 3 contratos semanales por montos de S/ 30,000 a S/ 50,000.',
     ],
     achievement: {
-      label: 'Control operativo diario',
-      amount: '15–25 operadores',
-      detail: 'Monitoreo diario con scorecard propio, seguimiento de compliance rate, QA score y retroalimentación directa a asesores.',
+      label: 'Análisis estadístico',
+      amount: 'Tarifas por m²',
+      detail: 'Comparé las tarifas por metro cuadrado según la ubicación de los negocios dentro de cada parque para evaluar cuánto cobrar por el espacio concesionado.',
     },
-  },
-  {
-    area: 'Operaciones',
-    role: 'Asesor de Cobranzas',
-    organization: 'Grupo V&V Soluciones S.A.C.',
-    period: 'Jul. 2019 – Oct. 2020',
-    details: [
-      'Gestioné cartera en mora preventiva y temprana con apoyo a cartera judicial, negociando alternativas de pago y registrando compromisos en sistema.',
+    parks: [
+      'Club Metropolitano Huáscar · Villa El Salvador',
+      'Club Metropolitano Huayna Cápac · San Juan de Miraflores',
+      'Parque de La Muralla · Cercado de Lima',
+      'Parque Alameda Las Malvinas · Cercado de Lima',
+      'Parque Universitario · Cercado de Lima',
+      'Parque Metropolitano Coronel Miguel Baquero · Cercado de Lima',
+      'Parque de los Anillos · Ate',
     ],
   },
 ];
@@ -189,28 +190,10 @@ const complementaryExperience: ExperienceEntry[] = [
   },
   {
     area: 'Operaciones',
-    role: 'Analista de Concesiones y Contratos',
-    organization: 'SERPAR · Subgerencia de Concesiones y Eventos',
-    period: 'Jul. 2024 – Sep. 2024',
-    details: [
-      'Procesé de 20 a 50 solicitudes diarias y 2 a 3 contratos semanales (S/ 30,000 a S/ 50,000), analizando ingresos, tarifas y cobros.',
-    ],
-    parks: [
-      'Club Metropolitano Huáscar · Villa El Salvador',
-      'Club Metropolitano Huayna Cápac · San Juan de Miraflores',
-      'Parque de La Muralla · Cercado de Lima',
-      'Parque Alameda Las Malvinas · Cercado de Lima',
-      'Parque Universitario · Cercado de Lima',
-      'Parque Metropolitano Coronel Miguel Baquero · Cercado de Lima',
-      'Parque de los Anillos · Ate',
-    ],
-  },
-  {
-    area: 'Operaciones',
     role: 'Analista de Gestión Administrativa',
     organization: 'Grupo V&V Soluciones S.A.C.',
     period: 'May. 2023 – Jun. 2024',
-    details: ['Validación de contratos, órdenes de servicio, proveedores y estados de pago.'],
+    details: [],
   },
   {
     area: 'Operaciones',
@@ -234,7 +217,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
 <Layout
   preloadImage={lcpImage.src}
   seoTitle="Operaciones, Control y Datos | Alva Vidal"
-  seoDescription="Bachiller en Ciencia Política (UNMSM) y estudiante de Desarrollo de Sistemas (IDAT). Experiencia en cobranzas, monitoreo de calidad, conciliación y análisis de datos operativos."
+  seoDescription="Analista de operaciones y datos con experiencia en gestión de concesiones en siete parques de SERPAR, análisis financiero, control presupuestal y automatización."
 >
   <div class="mx-auto max-w-6xl pb-12">
     <div class="flex flex-col items-start gap-5 md:flex-row">
@@ -299,7 +282,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
           </div>
 
           <p class="relative mb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-900 dark:text-[#D6A21E]">
-            Operaciones · Control · Cobranzas · Datos
+            Operaciones · Control financiero · Datos
           </p>
           <h1 class="relative max-w-3xl text-2xl font-black leading-[1.12] tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-4xl">
             Ordeno información operativa, valido procesos y automatizo reportes.
@@ -310,7 +293,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
           </p>
 
           <p class="relative mt-4 max-w-3xl text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
-            Encuentro lo que no cuadra en procesos, pagos y presupuestos, y lo convierto en hallazgos que se pueden corregir. He trabajado en control presupuestal, conciliación y análisis de información en entidades públicas y privadas, con SQL, Python y Power BI. Me oriento a riesgo, integridad y cumplimiento, con foco en prevención de fraude y lavado de activos.
+            En SERPAR administré concesiones en siete parques y analicé cómo variaban las tarifas por m² según la ubicación de cada negocio. He trabajado en control presupuestal, conciliación y análisis de información en entidades públicas y privadas, con SQL, Python y Power BI. Me oriento a riesgo, integridad y cumplimiento, con foco en prevención de fraude y lavado de activos.
           </p>
         </header>
 
@@ -384,6 +367,14 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
                       </div>
                     </div>
                   )}
+                  {job.parks && (
+                    <div class="border-l-2 border-amber-500 pl-3 dark:border-[#D6A21E]">
+                      <h4 class="mb-1 text-xs font-extrabold uppercase tracking-wide text-neutral-700 dark:text-neutral-300">Parques bajo mi administración</h4>
+                      <ul class="columns-1 gap-x-4 lg:columns-2">
+                        {job.parks.map((park) => <li class="mb-1 break-inside-avoid text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{park}</li>)}
+                      </ul>
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
@@ -402,21 +393,15 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
                     </div>
                     <p class="text-xs text-neutral-500 dark:text-neutral-400">{job.organization}</p>
                     <p class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">{job.area}</p>
-                    <ul class="space-y-1">
-                      {job.details.map((detail) => <li class="flex gap-2 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300"><span aria-hidden="true" class="text-amber-600 dark:text-[#D6A21E]">–</span><span>{detail}</span></li>)}
-                    </ul>
+                    {job.details.length > 0 && (
+                      <ul class="space-y-1">
+                        {job.details.map((detail) => <li class="flex gap-2 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300"><span aria-hidden="true" class="text-amber-600 dark:text-[#D6A21E]">–</span><span>{detail}</span></li>)}
+                      </ul>
+                    )}
                     {job.achievement && (
                       <p class="text-xs font-semibold text-amber-800 dark:text-[#D6A21E]">
                         {job.achievement.label}: {job.achievement.amount} — {job.achievement.detail}
                       </p>
-                    )}
-                    {job.parks && (
-                      <div class="border-l-2 border-amber-500 pl-3 dark:border-[#D6A21E]">
-                        <h5 class="mb-1 text-[11px] font-extrabold uppercase tracking-wide text-neutral-700 dark:text-neutral-300">Parques bajo mi administración</h5>
-                        <ul class="columns-1 gap-x-4 sm:columns-2">
-                          {job.parks.map((park) => <li class="mb-1 break-inside-avoid text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{park}</li>)}
-                        </ul>
-                      </div>
                     )}
                   </article>
                 ))}
@@ -490,7 +475,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
           <SectionHeading id="capabilities-heading">Capacidades clave</SectionHeading>
           <div class="grid gap-3 sm:grid-cols-2">
             <Capability title="Prevención de Fraude y Control Interno" items={['Detección de inconsistencias, descuadres y alertas operativas', 'Conciliación de saldos y validación de evidencia documental', 'Base de ciberseguridad aplicada a accesos y canales digitales']} />
-            <Capability title="Riesgos, Cobranzas y Cumplimiento" items={['Gestión de cartera en mora preventiva, temprana y apoyo judicial', 'Auditoría diaria de calidad y cumplimiento (compliance rate, QA score)']} />
+            <Capability title="Gestión de concesiones y análisis financiero" items={['Seguimiento de contratos y estados de cuenta', 'Análisis de ingresos, gastos y rentabilidad', 'Evaluación de tarifas por m² según ubicación']} />
             <Capability title="Analítica de Datos y Reportería (MIS)" items={['Consultas SQL (joins, agregaciones, detección de anomalías)', 'Tableros de control e indicadores (KPIs / KRIs) en Power BI', 'Excel avanzado (macros, Power Query, Power Automate)']} />
             <Capability title="Automatización e IA para Eficiencia" items={['Scripts en Python (Pandas) para limpieza y conciliación masiva', 'Flujos con embeddings e IA para clasificar texto sin perder control', 'Desarrollo de herramientas internas con trazabilidad en SQLite/PostgreSQL']} />
           </div>
