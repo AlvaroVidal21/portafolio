@@ -27,8 +27,8 @@ const lcpImage = await getImage({
 <Layout
   lockViewport
   preloadImage={lcpImage.src}
-  seoTitle="Alva Vidal | Operaciones, Control y Datos"
-  seoDescription="Analista de operaciones y datos con experiencia en gestión de concesiones en siete parques de SERPAR, análisis financiero, control presupuestal y automatización."
+  seoTitle="Alva Vidal | Analista de Control Financiero y Datos"
+  seoDescription="Analista de control financiero y datos con experiencia en los sectores público y privado. Enfoque en riesgos, control interno y prevención del fraude."
 >
   <div class="mx-auto flex w-full max-w-6xl flex-col gap-4 md:gap-3 lg:h-full lg:min-h-0 lg:overflow-hidden">
 
@@ -63,24 +63,26 @@ const lcpImage = await getImage({
             decoding="async"
             class="relative min-h-0 w-full flex-1 object-contain"
           />
-          <!-- ── tags (sticker) ── -->
-          <div class="flex shrink-0 flex-wrap justify-center gap-1.5 border-t-2 border-neutral-900 dark:border-neutral-700 px-3 py-1.5">
-            <span class="inline-block -rotate-2 border-2 border-neutral-900 dark:border-neutral-700 bg-amber-300 dark:bg-[#D6A21E] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-amber-950 dark:text-amber-950 shadow-[3px_3px_0_#111827] dark:shadow-none md:px-3 md:py-1 md:text-xs">
-              Operaciones
-            </span>
-            <span class="inline-block rotate-1 border-2 border-neutral-900 dark:border-neutral-700 bg-amber-300 dark:bg-[#D6A21E] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-amber-950 dark:text-amber-950 shadow-[3px_3px_0_#111827] dark:shadow-none md:px-3 md:py-1 md:text-xs">
-              Control
-            </span>
-            <span class="inline-block -rotate-1 border-2 border-neutral-900 dark:border-neutral-700 bg-amber-300 dark:bg-[#D6A21E] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-amber-950 dark:text-amber-950 shadow-[3px_3px_0_#111827] dark:shadow-none md:px-3 md:py-1 md:text-xs">
-              Datos
-            </span>
-          </div>
           <!-- ── descripción ── -->
           <div class="shrink-0 border-t-2 border-neutral-900 dark:border-neutral-700 px-3 py-2">
             <p class="leading-relaxed text-neutral-600 dark:text-neutral-400 text-xs md:text-sm">
-              Administré concesiones en siete parques de SERPAR y evalué tarifas por m² según la ubicación de cada negocio. Uso Excel, SQL, Power BI y Python para analizar datos y automatizar reportes.
+              Soy analista de control financiero y datos con experiencia en los sectores público y privado. Analizo presupuestos, concilio pagos y automatizo reportes.
             </p>
           </div>
+          <ol aria-label="Horizonte profesional" class="career-track">
+            <li>
+              <span>Hoy</span>
+              <strong>Análisis de <br />riesgos y fraude</strong>
+            </li>
+            <li>
+              <span>Luego</span>
+              <strong>Automatizar <br />controles</strong>
+            </li>
+            <li>
+              <span>En 3–5 años</span>
+              <strong>Inteligencia de <br />amenazas (CTI)</strong>
+            </li>
+          </ol>
           <!-- ── sobre mí ── -->
           <div class="shrink-0 border-t-2 border-neutral-900 dark:border-neutral-700 px-3 py-2.5">
             
@@ -178,3 +180,62 @@ const lcpImage = await getImage({
 
   </div>
 </Layout>
+
+<style>
+  .career-track {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex: none;
+    gap: 6px;
+    padding: 9px;
+    border-top: 2px solid #191919;
+    background: repeating-linear-gradient(115deg, #ffffff08 0 2px, transparent 2px 6px), #1b3443;
+  }
+  .career-track li {
+    --ink: #142f40;
+    --metal: #f6ca58;
+    padding: 3px;
+    text-align: center;
+    color: var(--ink);
+    background: var(--metal);
+    border: 1px solid #0e202a;
+    border-radius: 5px;
+    box-shadow: inset 0 1px #fff9, inset 0 -2px #754a1d55, 1px 2px #091d28;
+  }
+  .career-track li:nth-child(2) { --metal: #cae1db; }
+  .career-track li:nth-child(3) { --metal: #f2e5c4; }
+  .career-track span {
+    display: block;
+    padding: 2px 0;
+    border-radius: 2px 2px 0 0;
+    font: 800 clamp(8px, 2.65cqi, 10px)/1.15 monospace;
+    text-transform: uppercase;
+    color: var(--metal);
+    background:
+      radial-gradient(circle at 5px 50%, var(--metal) 1px, transparent 1.5px),
+      radial-gradient(circle at calc(100% - 5px) 50%, var(--metal) 1px, transparent 1.5px),
+      var(--ink);
+  }
+  .career-track strong {
+    display: block;
+    padding: 3px 0 2px;
+    font-size: clamp(10px, 3.35cqi, 12px);
+    font-weight: 850;
+    line-height: 1.08;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+  }
+  @container (width < 275px) {
+    .career-track li {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 39% 1fr;
+      align-items: center;
+      padding: 2px;
+    }
+    .career-track br { display: none; }
+    .career-track span { background: var(--ink); }
+    .career-track strong { padding: 1px; font-size: 10px; }
+  }
+</style>

@@ -27,47 +27,47 @@ type ExperienceEntry = {
   parks?: string[];
 };
 
+const serparParks = [
+  { name: 'Club Metropolitano Huáscar', district: 'Villa El Salvador' },
+  { name: 'Club Metropolitano Huayna Cápac', district: 'San Juan de Miraflores' },
+  { name: 'Parque de La Muralla', district: 'Cercado de Lima' },
+  { name: 'Parque Alameda Las Malvinas', district: 'Cercado de Lima' },
+  { name: 'Parque Universitario', district: 'Cercado de Lima' },
+  { name: 'Parque Metropolitano Coronel Miguel Baquero', district: 'Cercado de Lima' },
+  { name: 'Parque de los Anillos', district: 'Ate' },
+];
+
 const impactMetrics = [
   {
-    entity: 'Red de Salud de Huarochirí', logo: 'huarochiri', width: 24,
+    entity: 'MTPE', logo: 'mtpe',
+    badge: 'bg-rose-200 text-rose-950 dark:bg-rose-950 dark:text-rose-200',
+    value: '≈ 1 h → 2 min',
+    label: 'Reduje el tiempo de recodificación de ocupaciones con Bitácora EDO 2026, la aplicación que desarrollé para la encuesta.',
+  },
+  {
+    entity: 'ONPE', logo: 'onpe',
+    badge: 'bg-indigo-200 text-indigo-950 dark:bg-indigo-950 dark:text-indigo-200',
+    value: '≈ S/ 19,000 de ahorro',
+    label: 'Investigué alternativas y negocié con proveedores para reducir el costo del repliegue de actas electorales.',
+  },
+  {
+    entity: 'Red de Salud de Huarochirí', logo: 'huarochiri',
+    badge: 'bg-amber-200 text-amber-950 dark:bg-amber-950 dark:text-amber-200',
     value: 'Más de S/ 3 millones',
     label: 'Identifiqué certificaciones presupuestarias sin compromiso y coordiné su regularización con Logística.',
   },
   {
-    entity: 'EMAPE', logo: 'emape', width: 70,
+    entity: 'EMAPE', logo: 'emape',
+    badge: 'bg-sky-200 text-sky-950 dark:bg-sky-950 dark:text-sky-200',
     value: 'S/ 80,000',
     label: 'Detecté saldos sin comprometer al cruzar SIGAM y SIAF. Su liberación restituyó la disponibilidad presupuestal.',
   },
   {
-    entity: 'SERPAR', logo: 'serpar', width: 24,
-    value: '7 parques',
-    label: 'Administré concesiones comerciales y evalué las tarifas por m² según la ubicación de cada negocio.',
-  },
-  {
-    entity: 'MTPE', logo: 'mtpe', width: 108,
-    value: '≈ 1 h → 2 min',
-    label: 'Reduje el tiempo de recodificación de ocupaciones con Bitácora EDO 2026, la aplicación que desarrollé para la encuesta.',
-  },
-];
-
-const careerHorizon = [
-  {
-    step: '01 · HOY',
-    title: 'Riesgos y prevención de fraude',
-    summary: 'Busco un puesto de analista de riesgos y prevención de fraude en el sector público o privado donde pueda aplicar mi experiencia en conciliación, control presupuestal y análisis de datos.',
-    active: true,
-  },
-  {
-    step: '02 · MEDIANO PLAZO',
-    title: 'Monitoreo y automatización de controles',
-    summary: 'Quiero profundizar en la investigación de alertas en contratos, pagos y operaciones financieras y aplicar SQL, Power BI y Python al monitoreo de operaciones.',
-    active: false,
-  },
-  {
-    step: '03 · EN 3 A 5 AÑOS',
-    title: 'Ciberseguridad e inteligencia de amenazas',
-    summary: 'Mi objetivo es especializarme en ciberseguridad defensiva y aplicar el análisis de datos y la investigación a la inteligencia de amenazas (Cyber Threat Intelligence, CTI).',
-    active: false,
+    entity: 'SERPAR', logo: 'serpar',
+    badge: 'bg-emerald-200 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-200',
+    value: `${serparParks.length} parques`,
+    parks: serparParks,
+    label: 'Administré concesiones comerciales en siete parques. Mediante mapas de calor, identifiqué las zonas de mayor flujo de visitantes y evalué tarifas diferenciadas por m² en función de su potencial comercial, combinando análisis estadístico, financiero y de mercado.',
   },
 ];
 
@@ -87,6 +87,22 @@ const featuredExperience: ExperienceEntry[] = [
       detail: 'Construí Bitácora EDO 2026 en Python con embeddings, búsqueda vectorial e IA local/API para recodificar ocupaciones sobre CNO 2015 y CIIU rev. 4.',
       href: '/proyecto/05_bitacora_edo2026',
       linkLabel: 'Ver el proyecto',
+    },
+  },
+  {
+    area: 'Operaciones',
+    role: 'Análisis de compras y contrataciones públicas',
+    organization: 'Oficina Nacional de Procesos Electorales (ONPE) · Cargo: Auxiliar Logístico',
+    period: 'Ago. 2026 – Sep. 2026',
+    details: [
+      'Apoyé al responsable de Logística en el análisis de compras a través de Perú Compras y en la gestión de contratos menores en el marco de la Ley N.º 32069, Ley General de Contrataciones Públicas.',
+      'Investigué alternativas y negocié con proveedores en coordinación con el responsable de Logística.',
+      'Controlé el inventario, los movimientos y las entregas de materiales electorales.',
+    ],
+    achievement: {
+      label: 'Ahorro logrado',
+      amount: '≈ S/ 19,000',
+      detail: 'Logré reducir el costo del servicio de repliegue de actas electorales mediante investigación y negociación.',
     },
   },
   {
@@ -142,33 +158,11 @@ const featuredExperience: ExperienceEntry[] = [
       amount: 'Tarifas por m²',
       detail: 'Comparé las tarifas por metro cuadrado según la ubicación de los negocios dentro de cada parque para evaluar cuánto cobrar por el espacio concesionado.',
     },
-    parks: [
-      'Club Metropolitano Huáscar · Villa El Salvador',
-      'Club Metropolitano Huayna Cápac · San Juan de Miraflores',
-      'Parque de La Muralla · Cercado de Lima',
-      'Parque Alameda Las Malvinas · Cercado de Lima',
-      'Parque Universitario · Cercado de Lima',
-      'Parque Metropolitano Coronel Miguel Baquero · Cercado de Lima',
-      'Parque de los Anillos · Ate',
-    ],
+    parks: serparParks,
   },
 ];
 
 const complementaryExperience: ExperienceEntry[] = [
-  {
-    area: 'Operaciones',
-    role: 'Auxiliar Logístico',
-    organization: 'Oficina Nacional de Procesos Electorales (ONPE)',
-    period: 'Ago. 2026 – Sep. 2026',
-    details: [
-      'Control de inventario, movimientos, faltantes y entregas de materiales bajo plazos críticos.',
-    ],
-    achievement: {
-      label: 'Ahorro logrado',
-      amount: '≈ S/ 19,000',
-      detail: 'En el servicio de repliegue de actas electorales mediante investigación y negociación.',
-    },
-  },
   {
     area: 'Operaciones',
     role: 'Operador de Centro de Cómputo',
@@ -285,18 +279,48 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
 
         <section aria-labelledby="achievements-heading">
           <SectionHeading id="achievements-heading">Logros</SectionHeading>
-          <div class="grid gap-3 sm:grid-cols-2">
+          <div class="grid gap-x-4 gap-y-7 pt-4 sm:grid-cols-2">
             {impactMetrics.map((metric) => (
-              <article class="border border-neutral-900 bg-white p-4 shadow-[3px_3px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none">
-                <div class="flex items-center gap-2">
-                  <h3 class="inline-flex items-center gap-2 border border-neutral-300 bg-white px-2 py-1 text-xs font-bold leading-tight text-neutral-900">
-                    <img src={`/images/entidades/${metric.logo}.png`} alt="" width={metric.width} height="24" class="h-6 shrink-0 object-contain" />
-                    {metric.entity}
-                  </h3>
-                  <span aria-hidden="true" class="h-px flex-1 bg-neutral-200 dark:bg-neutral-700"></span>
-                </div>
-                <p class="mt-3 text-2xl font-black leading-tight tracking-tight text-blue-900 dark:text-[#D6A21E]">{metric.value}</p>
+              <article class:list={["min-w-0 border border-neutral-900 bg-white px-4 pb-4 shadow-[3px_3px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none", metric.parks && "sm:col-span-2"]}>
+                <h3 class:list={['-mt-4 flex w-fit max-w-full items-stretch border-2 border-neutral-950 text-[11px] font-extrabold leading-tight tracking-wide shadow-[2px_2px_0_#111827] dark:border-neutral-500 dark:shadow-[2px_2px_0_#000]', metric.badge]}>
+                  {metric.logo && (
+                  <span class="grid shrink-0 place-items-center border-r-2 border-neutral-950 bg-white px-1.5 py-1 dark:border-neutral-500">
+                    <img src={`/images/entidades/${metric.logo}.png`} alt="" class:list={[
+                      'h-5',
+                      metric.logo === 'mtpe' ? 'w-4 object-cover object-left' : 'object-contain',
+                      metric.logo === 'emape' && 'w-14',
+                      (metric.logo === 'serpar' || metric.logo === 'huarochiri') && 'w-5',
+                    ]} />
+                  </span>
+                  )}
+                  <span class="flex min-h-7 items-center px-2.5 py-1 shadow-[inset_0_-2px_0_rgb(0_0_0/0.12)]">{metric.entity}</span>
+                </h3>
+                <p class="mt-3 flex items-center gap-2 text-2xl font-black leading-tight tracking-tight text-blue-900 dark:text-[#D6A21E]">
+                  {metric.parks && (
+                    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" class="shrink-0" stroke="#10291f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                      <circle cx="18" cy="18" r="17" fill="#ffda55"/>
+                      <path fill="#42b883" d="M18 5a7 7 0 0 1 7 7 6.5 6.5 0 1 1-7 11 6.5 6.5 0 1 1-7-11 7 7 0 0 1 7-7Z"/>
+                      <path fill="none" d="M18 29V14m0 7-4-4m4 2 4-4m-9 14h10"/>
+                    </svg>
+                  )}
+                  {metric.value}
+                </p>
                 <p class="mt-1.5 text-[13px] leading-relaxed text-neutral-700 dark:text-neutral-300">{metric.label}</p>
+                {metric.parks && (
+                  <div class="mt-3 border-t border-neutral-300 pt-3 dark:border-neutral-700">
+                    <h4 class="mb-2 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide">
+                      Parques bajo mi administración
+                    </h4>
+                    <ol class="columns-1 gap-x-6 sm:columns-2">
+                      {metric.parks.map(({ name }, i) => (
+                        <li class="flex break-inside-avoid items-baseline gap-2 py-1 text-[13px] font-medium leading-snug">
+                          <span aria-hidden="true" class="font-mono text-xs font-bold text-emerald-800 dark:text-emerald-300">0{i + 1}</span>
+                          {name}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
               </article>
             ))}
           </div>
@@ -307,7 +331,6 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
           <SectionHeading id="experience-heading">Trayectoria clave y aportes</SectionHeading>
           <div class="relative border-2 border-neutral-900 bg-white p-5 shadow-[5px_5px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none sm:p-6">
             <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
-            <p class="relative mb-4 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Experiencia desarrollada mediante contratos por proyecto.</p>
             <div class="relative space-y-6 border-l-2 border-neutral-900 pl-5 dark:border-neutral-700">
               {featuredExperience.map((job, index) => (
                 <article class="relative space-y-2">
@@ -347,7 +370,7 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
                     <div class="border-l-2 border-amber-500 pl-3 dark:border-[#D6A21E]">
                       <h4 class="mb-1 text-xs font-extrabold uppercase tracking-wide text-neutral-700 dark:text-neutral-300">Parques bajo mi administración</h4>
                       <ul class="columns-1 gap-x-4 lg:columns-2">
-                        {job.parks.map((park) => <li class="mb-1 break-inside-avoid text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{park}</li>)}
+                        {job.parks.map((park) => <li class="mb-1 break-inside-avoid text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{park.name} · {park.district}</li>)}
                       </ul>
                     </div>
                   )}
@@ -383,37 +406,6 @@ const lcpImage = await getImage({ src: fotoPerfil, width: 400, format: 'webp' })
                 ))}
               </div>
             </details>
-          </div>
-        </section>
-
-        <!-- Horizonte profesional: Hoy -> Mediano -> Largo plazo -->
-        <section aria-labelledby="direction-heading">
-          <SectionHeading id="direction-heading">Horizonte profesional</SectionHeading>
-          <div class="grid gap-3 md:grid-cols-3">
-            {careerHorizon.map((stage) => (
-              <article
-                class:list={[
-                  'relative border-2 p-4 transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5',
-                  stage.active
-                    ? 'border-neutral-900 bg-amber-50/70 shadow-[4px_4px_0_#111827] dark:border-[#D6A21E] dark:bg-amber-950/20 dark:shadow-none'
-                    : 'border-neutral-800 bg-white shadow-[4px_4px_0_#111827] dark:border-neutral-600 dark:bg-neutral-900 dark:shadow-none',
-                ]}
-              >
-                <div class="pointer-events-none absolute inset-1 border border-neutral-900/10 dark:border-white/10" />
-                <span
-                  class:list={[
-                    'relative inline-block border px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider',
-                    stage.active
-                      ? 'border-neutral-900 bg-amber-300 text-amber-950 dark:border-neutral-700 dark:bg-[#D6A21E]'
-                      : 'border-neutral-300 bg-neutral-100 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300',
-                  ]}
-                >
-                  {stage.step}
-                </span>
-                <h3 class="relative mt-2.5 text-sm font-extrabold leading-snug text-blue-900 dark:text-[#D6A21E]">{stage.title}</h3>
-                <p class="relative mt-1.5 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">{stage.summary}</p>
-              </article>
-            ))}
           </div>
         </section>
 
